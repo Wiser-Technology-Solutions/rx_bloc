@@ -1,8 +1,6 @@
-## [Next]
-* Convert sync translation tool from python to dart
-
 ## [6.1.4]
 * Updated AI agent rules and skills
+* Convert sync translation tool from python to dart
 
 ## [6.1.3]
 * Updated AI agent rules and skills
