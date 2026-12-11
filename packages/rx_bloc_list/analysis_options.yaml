@@ -17,3 +17,4 @@ linter:
 analyzer:
   exclude:
     - lib/src/bloc/loading_bloc.rxb.g.dar
+    - build/**
