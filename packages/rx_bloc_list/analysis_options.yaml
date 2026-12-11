@@ -5,7 +5,6 @@ linter:
     prefer_relative_imports: true
     always_declare_return_types: true
     prefer_single_quotes: true
-    sort_child_properties_last: true
     unawaited_futures: true
     avoid_print: false
     directives_ordering: true
@@ -16,5 +15,4 @@ linter:
 
 analyzer:
   exclude:
-    - lib/src/bloc/loading_bloc.rxb.g.dar
     - build/**

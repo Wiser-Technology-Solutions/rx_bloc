@@ -19,7 +19,7 @@ dependencies:
 
 dev_dependencies:
   build_runner:
-  flutter_lints: ^4.0.0
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
   rx_bloc_generator:

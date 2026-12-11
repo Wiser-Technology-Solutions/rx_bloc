@@ -46,8 +46,8 @@ class PaginatedList<E> extends ListBase<E> {
     this.error,
     this.totalCount,
     this.isLoading = false,
-    bool isInitialized = false,
-  }) : _isInitialized = isInitialized;
+    this._isInitialized = false,
+  });
 
   /// The list containing the actual data.
   final List<E> list;

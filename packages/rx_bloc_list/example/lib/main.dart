@@ -189,7 +189,7 @@ class UserBloc extends $UserBloc {
   }
 }
 
-/// Utility extensions for the Stream<bool> streams used within User Bloc
+/// Utility extensions for the `Stream<bool>` streams used within User Bloc
 extension UserBlocStreamExtensions on Stream<bool> {
   /// Fetches appropriate data from the repository
   Stream<Result<PaginatedList<User>>> fetchData(
