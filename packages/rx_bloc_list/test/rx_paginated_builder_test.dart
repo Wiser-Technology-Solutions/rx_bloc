@@ -33,11 +33,7 @@ void main() {
 
     testWidgets('error when the list has an error', (tester) async {
       bloc.paginatedList.add(
-        PaginatedList(
-          list: [],
-          pageSize: _pageSize,
-          error: Exception('boom'),
-        ),
+        PaginatedList(list: [], pageSize: _pageSize, error: Exception('boom')),
       );
 
       await tester.pumpWidget(_app(_builder(bloc: bloc)));
@@ -58,8 +54,9 @@ void main() {
       expect(find.text(_nextPageLoading), findsNothing);
     });
 
-    testWidgets('success with a loading row while the next page loads',
-        (tester) async {
+    testWidgets('success with a loading row while the next page loads', (
+      tester,
+    ) async {
       bloc.paginatedList.add(_page(3, isLoading: true));
 
       await tester.pumpWidget(_app(_builder(bloc: bloc)));
@@ -84,27 +81,19 @@ void main() {
       expect(find.text('item 1'), findsOneWidget);
 
       bloc.paginatedList.add(
-        PaginatedList(
-          list: [],
-          pageSize: _pageSize,
-          error: Exception('boom'),
-        ),
+        PaginatedList(list: [], pageSize: _pageSize, error: Exception('boom')),
       );
       await tester.pumpAndSettle();
       expect(find.text('error: Exception: boom'), findsOneWidget);
     });
 
-    testWidgets('using the bloc from RxBlocProvider when none is passed',
-        (tester) async {
+    testWidgets('using the bloc from RxBlocProvider when none is passed', (
+      tester,
+    ) async {
       bloc.paginatedList.add(_page(1));
 
       await tester.pumpWidget(
-        _app(
-          RxBlocProvider<_TestBloc>.value(
-            value: bloc,
-            child: _builder(),
-          ),
-        ),
+        _app(RxBlocProvider<_TestBloc>.value(value: bloc, child: _builder())),
       );
       await tester.pump();
 
@@ -178,8 +167,9 @@ void main() {
       expect(calls, everyElement(same(bloc)));
     });
 
-    testWidgets('is not called before reaching the scroll threshold',
-        (tester) async {
+    testWidgets('is not called before reaching the scroll threshold', (
+      tester,
+    ) async {
       final calls = await scroll(
         tester,
         list: _page(30, totalCount: 100),
@@ -221,14 +211,13 @@ void main() {
     });
   });
 
-  testWidgets('RxPaginatedBuilder onScrolled reports scrolled and top',
-      (tester) async {
+  testWidgets('RxPaginatedBuilder onScrolled reports scrolled and top', (
+    tester,
+  ) async {
     final values = <bool>[];
     bloc.paginatedList.add(_page(30, totalCount: 100));
 
-    await tester.pumpWidget(
-      _app(_builder(bloc: bloc, onScrolled: values.add)),
-    );
+    await tester.pumpWidget(_app(_builder(bloc: bloc, onScrolled: values.add)));
     await tester.pump();
 
     await tester.drag(find.byType(ListView), const Offset(0, -500));
@@ -244,16 +233,15 @@ void main() {
     Widget refreshBuilder({
       Future<void> Function(_TestBloc)? onRefresh,
       void Function(_TestBloc)? onBottomScrolled,
-    }) =>
-        RxPaginatedBuilder<_TestBloc, int>.withRefreshIndicator(
-          bloc: bloc,
-          state: (bloc) => bloc.paginatedList,
-          buildSuccess: _buildSuccess,
-          buildError: _buildError,
-          buildLoading: _buildLoading,
-          onRefresh: onRefresh ?? (_) async {},
-          onBottomScrolled: onBottomScrolled ?? (_) {},
-        );
+    }) => RxPaginatedBuilder<_TestBloc, int>.withRefreshIndicator(
+      bloc: bloc,
+      state: (bloc) => bloc.paginatedList,
+      buildSuccess: _buildSuccess,
+      buildError: _buildError,
+      buildLoading: _buildLoading,
+      onRefresh: onRefresh ?? (_) async {},
+      onBottomScrolled: onBottomScrolled ?? (_) {},
+    );
 
     testWidgets('wraps the list in a RefreshIndicator', (tester) async {
       bloc.paginatedList.add(_page(3));
@@ -270,8 +258,9 @@ void main() {
       );
     });
 
-    testWidgets('calls onRefresh with the bloc on pull-to-refresh',
-        (tester) async {
+    testWidgets('calls onRefresh with the bloc on pull-to-refresh', (
+      tester,
+    ) async {
       final refreshed = <_TestBloc>[];
       bloc.paginatedList.add(_page(30, totalCount: 100));
 
@@ -320,14 +309,13 @@ PaginatedList<int> _page(
   int count, {
   int? totalCount,
   bool isLoading = false,
-}) =>
-    PaginatedList(
-      list: List.generate(count, (index) => index),
-      pageSize: _pageSize,
-      totalCount: totalCount,
-      isLoading: isLoading,
-      isInitialized: true,
-    );
+}) => PaginatedList(
+  list: List.generate(count, (index) => index),
+  pageSize: _pageSize,
+  totalCount: totalCount,
+  isLoading: isLoading,
+  isInitialized: true,
+);
 
 Widget _app(Widget child) => MaterialApp(home: Scaffold(body: child));
 
@@ -337,43 +325,39 @@ RxPaginatedBuilder<_TestBloc, int> _builder({
   void Function(bool)? onScrolled,
   bool enableOnBottomScrolledCallback = true,
   Widget Function(BuildContext, _TestBloc, Widget)? wrapperBuilder,
-}) =>
-    RxPaginatedBuilder<_TestBloc, int>(
-      bloc: bloc,
-      state: (bloc) => bloc.paginatedList,
-      buildSuccess: _buildSuccess,
-      buildError: _buildError,
-      buildLoading: _buildLoading,
-      onBottomScrolled: onBottomScrolled ?? (_) {},
-      onScrolled: onScrolled,
-      enableOnBottomScrolledCallback: enableOnBottomScrolledCallback,
-      wrapperBuilder: wrapperBuilder,
-    );
+}) => RxPaginatedBuilder<_TestBloc, int>(
+  bloc: bloc,
+  state: (bloc) => bloc.paginatedList,
+  buildSuccess: _buildSuccess,
+  buildError: _buildError,
+  buildLoading: _buildLoading,
+  onBottomScrolled: onBottomScrolled ?? (_) {},
+  onScrolled: onScrolled,
+  enableOnBottomScrolledCallback: enableOnBottomScrolledCallback,
+  wrapperBuilder: wrapperBuilder,
+);
 
 Widget _buildSuccess(
   BuildContext context,
   PaginatedList<int> list,
   _TestBloc bloc,
-) =>
-    ListView.builder(
-      itemCount: list.itemCount,
-      itemExtent: 100,
-      itemBuilder: (context, index) {
-        final item = list.getItem(index);
-        return Text(item == null ? _nextPageLoading : 'item $item');
-      },
-    );
+) => ListView.builder(
+  itemCount: list.itemCount,
+  itemExtent: 100,
+  itemBuilder: (context, index) {
+    final item = list.getItem(index);
+    return Text(item == null ? _nextPageLoading : 'item $item');
+  },
+);
 
 Widget _buildError(
   BuildContext context,
   PaginatedList<int> list,
   _TestBloc bloc,
-) =>
-    Text('error: ${list.error}');
+) => Text('error: ${list.error}');
 
 Widget _buildLoading(
   BuildContext context,
   PaginatedList<int>? list,
   _TestBloc bloc,
-) =>
-    Text(list == null ? _loadingNoData : _loadingInitial);
+) => Text(list == null ? _loadingNoData : _loadingInitial);

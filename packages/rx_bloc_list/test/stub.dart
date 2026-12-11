@@ -43,10 +43,7 @@ class Stub {
     }
 
     yield Result.loading();
-    yield Result.success(PaginatedList(
-      list: page,
-      pageSize: pageSize,
-    ));
+    yield Result.success(PaginatedList(list: page, pageSize: pageSize));
   }
 }
 

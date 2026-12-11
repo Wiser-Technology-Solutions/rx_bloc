@@ -157,22 +157,19 @@ class RxPaginatedBuilder<B extends RxBlocTypeBase, T> extends StatefulWidget {
     B? bloc,
     double scrollThreshold = 100,
     bool enableOnBottomScrolledCallback = true,
-  }) =>
-      RxPaginatedBuilder(
-        bloc: bloc,
-        state: state,
-        buildSuccess: buildSuccess,
-        buildLoading: buildLoading,
-        buildError: buildError,
-        onBottomScrolled: onBottomScrolled,
-        onScrolled: onScrolled,
-        scrollThreshold: scrollThreshold,
-        enableOnBottomScrolledCallback: enableOnBottomScrolledCallback,
-        wrapperBuilder: (_, b, c) => RefreshIndicator(
-          child: c,
-          onRefresh: () async => await onRefresh(b),
-        ),
-      );
+  }) => RxPaginatedBuilder(
+    bloc: bloc,
+    state: state,
+    buildSuccess: buildSuccess,
+    buildLoading: buildLoading,
+    buildError: buildError,
+    onBottomScrolled: onBottomScrolled,
+    onScrolled: onScrolled,
+    scrollThreshold: scrollThreshold,
+    enableOnBottomScrolledCallback: enableOnBottomScrolledCallback,
+    wrapperBuilder: (_, b, c) =>
+        RefreshIndicator(child: c, onRefresh: () async => await onRefresh(b)),
+  );
 
   /// Callback which is invoked when the [state] stream produces [PaginatedList]
   /// with non empty [PaginatedList.list] or all further data loads, such as
@@ -243,10 +240,10 @@ class RxPaginatedBuilderState<B extends RxBlocTypeBase, T>
       state: widget.state,
       builder: (context, snapshot, bloc) =>
           NotificationListener<ScrollNotification>(
-        onNotification: (ScrollNotification scrollInfo) =>
-            _onScrollNotification(scrollInfo, bloc, snapshot),
-        child: _buildChildWithWrapper(context, snapshot, bloc),
-      ),
+            onNotification: (ScrollNotification scrollInfo) =>
+                _onScrollNotification(scrollInfo, bloc, snapshot),
+            child: _buildChildWithWrapper(context, snapshot, bloc),
+          ),
     );
   }
 

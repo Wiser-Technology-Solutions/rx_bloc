@@ -116,15 +116,14 @@ class PaginatedList<E> extends ListBase<E> {
     Exception? error,
     int? pageSize,
     bool? isInitialized,
-  }) =>
-      PaginatedList(
-        list: list ?? this.list,
-        isLoading: isLoading ?? this.isLoading,
-        totalCount: totalCount ?? this.totalCount,
-        pageSize: pageSize ?? this.pageSize,
-        isInitialized: isInitialized ?? _isInitialized,
-        error: error,
-      ).._backupList = _backupList;
+  }) => PaginatedList(
+    list: list ?? this.list,
+    isLoading: isLoading ?? this.isLoading,
+    totalCount: totalCount ?? this.totalCount,
+    pageSize: pageSize ?? this.pageSize,
+    isInitialized: isInitialized ?? _isInitialized,
+    error: error,
+  ).._backupList = _backupList;
 
   /// Returns element at given index. If element outside bound, null is returned
   E? getItem(int index) => (index >= length || index < 0) ? null : list[index];
@@ -170,64 +169,53 @@ extension PaginatedListBinder<T> on Stream<Result<PaginatedList<T>>> {
   /// handling error, loading and success states
   Stream<PaginatedList<T>> mergeWithPaginatedList(
     BehaviorSubject<PaginatedList<T>> paginatedList,
-  ) =>
-      map<PaginatedList<T>>((result) {
-        // Get the current paginated list data
-        final subjectValue = paginatedList.hasValue
-            ? paginatedList.value
-            : PaginatedList<T>(
-                list: [],
-                pageSize: 0,
-                isLoading: false,
-              );
+  ) => map<PaginatedList<T>>((result) {
+    // Get the current paginated list data
+    final subjectValue = paginatedList.hasValue
+        ? paginatedList.value
+        : PaginatedList<T>(list: [], pageSize: 0, isLoading: false);
 
-        switch (result) {
-          // If the data is still being fetched/loading, respond with isLoading as true
-          case ResultLoading<PaginatedList<T>>():
-            if (subjectValue._backupList.isNotEmpty) {
-              return subjectValue.copyWith(
-                isLoading: true,
-                list: subjectValue._backupList,
-              );
-            }
-
-            return subjectValue.copyWith(
-              isLoading: true,
-              isInitialized: false,
-            );
-
-          // If an error occurred, pass this error down and mark loading as false
-          case ResultError<PaginatedList<T>>():
-            subjectValue._backupList.clear();
-            return subjectValue.copyWith(
-              isLoading: false,
-              isInitialized: false,
-              error: result.error,
-              list: [],
-            );
-
-          // If we got the resulting data successfully, merge and return it
-          case ResultSuccess<PaginatedList<T>>():
-            // Have we previously reset data. If yes clear the temporary data
-            final isReset = subjectValue._backupList.isNotEmpty;
-            final listData = isReset
-                ? <T>[...result.data.list]
-                : <T>[
-                    ...subjectValue.list,
-                    ...result.data.list,
-                  ];
-            if (isReset) {
-              subjectValue.length = 0;
-              subjectValue._backupList.clear();
-            }
-
-            return subjectValue.copyWith(
-              totalCount: result.data.totalCount,
-              pageSize: result.data.pageSize,
-              list: listData,
-              isLoading: false,
-              isInitialized: true,
-            );
+    switch (result) {
+      // If the data is still being fetched/loading, respond with isLoading as true
+      case ResultLoading<PaginatedList<T>>():
+        if (subjectValue._backupList.isNotEmpty) {
+          return subjectValue.copyWith(
+            isLoading: true,
+            list: subjectValue._backupList,
+          );
         }
-      }).distinct();
+
+        return subjectValue.copyWith(isLoading: true, isInitialized: false);
+
+      // If an error occurred, pass this error down and mark loading as false
+      case ResultError<PaginatedList<T>>():
+        subjectValue._backupList.clear();
+        return subjectValue.copyWith(
+          isLoading: false,
+          isInitialized: false,
+          error: result.error,
+          list: [],
+        );
+
+      // If we got the resulting data successfully, merge and return it
+      case ResultSuccess<PaginatedList<T>>():
+        // Have we previously reset data. If yes clear the temporary data
+        final isReset = subjectValue._backupList.isNotEmpty;
+        final listData = isReset
+            ? <T>[...result.data.list]
+            : <T>[...subjectValue.list, ...result.data.list];
+        if (isReset) {
+          subjectValue.length = 0;
+          subjectValue._backupList.clear();
+        }
+
+        return subjectValue.copyWith(
+          totalCount: result.data.totalCount,
+          pageSize: result.data.pageSize,
+          list: listData,
+          isLoading: false,
+          isInitialized: true,
+        );
+    }
+  }).distinct();
 }

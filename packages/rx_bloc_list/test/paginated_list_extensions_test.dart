@@ -10,45 +10,38 @@ import 'stub.dart';
 void main() {
   group('Stream<PaginatedList<T>>', () {
     test('waitToLoad completes', () {
-      final pageSubject = BehaviorSubject.seeded(PaginatedList(
-        list: Stub.pageEmpty,
-        pageSize: 1,
-      ));
+      final pageSubject = BehaviorSubject.seeded(
+        PaginatedList(list: Stub.pageEmpty, pageSize: 1),
+      );
 
       Rx.merge<Result<PaginatedList<int>>>([
         Stub.steamPage(Stub.pageOne, delay: 10),
       ]).mergeWithPaginatedList(pageSubject).bind(pageSubject);
 
-      expect(
-        pageSubject.waitToLoad(),
-        completes,
-      );
+      expect(pageSubject.waitToLoad(), completes);
     });
 
     test('waitToLoad does not complete', () {
       //ignore: close_sinks
-      final pageSubject = BehaviorSubject.seeded(PaginatedList(
-        list: Stub.pageEmpty,
-        pageSize: 1,
-      ));
-
-      expect(
-        pageSubject.waitToLoad(),
-        doesNotComplete,
+      final pageSubject = BehaviorSubject.seeded(
+        PaginatedList(list: Stub.pageEmpty, pageSize: 1),
       );
+
+      expect(pageSubject.waitToLoad(), doesNotComplete);
     });
   });
 
   group('AsyncSnapshot<PaginatedList<T>>', () {
     test('isInitialLoading has data', () async {
       final snapshot = AsyncSnapshot.withData(
-          ConnectionState.done,
-          PaginatedList(
-            list: Stub.pageEmpty,
-            pageSize: 1,
-            isInitialized: false,
-            isLoading: true,
-          ));
+        ConnectionState.done,
+        PaginatedList(
+          list: Stub.pageEmpty,
+          pageSize: 1,
+          isInitialized: false,
+          isLoading: true,
+        ),
+      );
 
       expect(snapshot.isInitialLoading, true);
     });
@@ -136,10 +129,9 @@ void main() {
 
   group('Stream<Result<PaginatedList<T>>>.mergeWithPaginatedList', () {
     test('error, success', () async {
-      final pageSubject = BehaviorSubject.seeded(PaginatedList(
-        list: Stub.pageOne,
-        pageSize: 1,
-      ));
+      final pageSubject = BehaviorSubject.seeded(
+        PaginatedList(list: Stub.pageOne, pageSize: 1),
+      );
 
       Rx.merge<Result<PaginatedList<int>>>([
         Stub.streamPageError(delay: 5),
@@ -148,33 +140,24 @@ void main() {
 
       await expectLater(
         pageSubject,
-        emitsInOrder(
-          <PaginatedList<int>>[
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: true),
-            PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: false),
-            PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: true),
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
-          ],
-        ),
+        emitsInOrder(<PaginatedList<int>>[
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: true),
+          PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: false),
+          PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: true),
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
+        ]),
       );
     });
 
     test('reset', () async {
-      final pageSubject = BehaviorSubject.seeded(PaginatedList(
-        list: Stub.pageEmpty,
-        pageSize: 1,
-      ));
+      final pageSubject = BehaviorSubject.seeded(
+        PaginatedList(list: Stub.pageEmpty, pageSize: 1),
+      );
 
       Rx.merge([
-        Stub.steamPage(
-          Stub.pageOne,
-          delay: 10,
-        ),
-        Stub.steamPage(
-          Stub.pageTwo,
-          delay: 20,
-        ),
+        Stub.steamPage(Stub.pageOne, delay: 10),
+        Stub.steamPage(Stub.pageTwo, delay: 20),
         Stub.steamPage(
           Stub.pageOne,
           delay: 30,
@@ -184,29 +167,23 @@ void main() {
 
       await expectLater(
         pageSubject,
-        emitsInOrder(
-          <PaginatedList<int>>[
-            PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: false),
-            PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: true),
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: true),
-            PaginatedList(list: Stub.pageOneTwo, pageSize: 1, isLoading: false),
-          ],
-        ),
+        emitsInOrder(<PaginatedList<int>>[
+          PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: false),
+          PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: true),
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: true),
+          PaginatedList(list: Stub.pageOneTwo, pageSize: 1, isLoading: false),
+        ]),
       );
     });
 
     test('hard reset', () {
-      final pageSubject = BehaviorSubject.seeded(PaginatedList(
-        list: Stub.pageOne,
-        pageSize: 1,
-      ));
+      final pageSubject = BehaviorSubject.seeded(
+        PaginatedList(list: Stub.pageOne, pageSize: 1),
+      );
 
       Rx.merge([
-        Stub.steamPage(
-          Stub.pageTwo,
-          delay: 10,
-        ),
+        Stub.steamPage(Stub.pageTwo, delay: 10),
         Stub.steamPage(
           Stub.pageOne,
           delay: 20,
@@ -216,23 +193,20 @@ void main() {
 
       expectLater(
         pageSubject,
-        emitsInOrder(
-          <PaginatedList<int>>[
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: true),
-            PaginatedList(list: Stub.pageOneTwo, pageSize: 1, isLoading: false),
-            PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: true),
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
-          ],
-        ),
+        emitsInOrder(<PaginatedList<int>>[
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: true),
+          PaginatedList(list: Stub.pageOneTwo, pageSize: 1, isLoading: false),
+          PaginatedList(list: Stub.pageEmpty, pageSize: 1, isLoading: true),
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
+        ]),
       );
     });
 
     test('load second and third page', () {
-      final pageSubject = BehaviorSubject.seeded(PaginatedList(
-        list: Stub.pageOne,
-        pageSize: 1,
-      ));
+      final pageSubject = BehaviorSubject.seeded(
+        PaginatedList(list: Stub.pageOne, pageSize: 1),
+      );
 
       Rx.merge([
         Stub.steamPage(Stub.pageTwo, delay: 5),
@@ -241,25 +215,25 @@ void main() {
 
       expectLater(
         pageSubject,
-        emitsInOrder(
-          <PaginatedList<int>>[
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
-            PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: true),
-            PaginatedList(
-                list: [...Stub.pageOne, ...Stub.pageTwo],
-                pageSize: 1,
-                isLoading: false),
-            PaginatedList(
-                list: [...Stub.pageOne, ...Stub.pageTwo],
-                pageSize: 1,
-                isLoading: true),
-            PaginatedList(
-              list: [...Stub.pageOne, ...Stub.pageTwo, ...Stub.pageThree],
-              pageSize: 1,
-              isLoading: false,
-            ),
-          ],
-        ),
+        emitsInOrder(<PaginatedList<int>>[
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: false),
+          PaginatedList(list: Stub.pageOne, pageSize: 1, isLoading: true),
+          PaginatedList(
+            list: [...Stub.pageOne, ...Stub.pageTwo],
+            pageSize: 1,
+            isLoading: false,
+          ),
+          PaginatedList(
+            list: [...Stub.pageOne, ...Stub.pageTwo],
+            pageSize: 1,
+            isLoading: true,
+          ),
+          PaginatedList(
+            list: [...Stub.pageOne, ...Stub.pageTwo, ...Stub.pageThree],
+            pageSize: 1,
+            isLoading: false,
+          ),
+        ]),
       );
     });
 
@@ -274,11 +248,9 @@ void main() {
 
       expectLater(
         stream.mergeWithPaginatedList(pageSubject),
-        emitsInOrder(
-          <PaginatedList<int>>[
-            PaginatedList(list: Stub.pageTwo, pageSize: 1),
-          ],
-        ),
+        emitsInOrder(<PaginatedList<int>>[
+          PaginatedList(list: Stub.pageTwo, pageSize: 1),
+        ]),
       );
     });
   });
