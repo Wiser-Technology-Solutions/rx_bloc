@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rx_bloc/rx_bloc.dart';
 
 import '../extensions/paginated_list_extensions.dart';
@@ -86,7 +86,7 @@ import '../models/paginated_list.dart';
 /// Sometimes, you may want to have a working pagination and pull-to-refresh
 /// without spending too much time on it. Using the
 /// *RxPaginatedBuilder.withRefreshIndicator* gives you access to a
-/// [Refresh Indicator](https://api.flutter.dev/flutter/material/RefreshIndicator-class.html "Refresh Indicator")
+/// [Refresh Indicator](https://pub.dev/documentation/material_ui/latest/material_ui/RefreshIndicator-class.html "Refresh Indicator")
 /// straight out of the box.
 ///
 /// Along with the required parameters of the default implementation,

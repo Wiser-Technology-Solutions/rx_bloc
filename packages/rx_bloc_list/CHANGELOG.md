@@ -1,3 +1,11 @@
+## [6.0.0]
+* **Breaking:** Migrated from the deprecated in-framework `package:flutter/material.dart` to the standalone [`material_ui`](https://pub.dev/packages/material_ui) package
+  * Dart `3.12` and Flutter `3.44` are now required
+  * `RxPaginatedBuilder.withRefreshIndicator` now uses the `material_ui` `RefreshIndicator`. In apps that still use `package:flutter/material.dart`, it fails with "No MaterialLocalizations found" (debug) or a null check error (release) unless the app adds `material_ui`'s `GlobalMaterialLocalizations.delegates` to its `MaterialApp`. Even then, the indicator uses the default `material_ui` theme instead of the app's theme. Migrate your app to `material_ui`, or see [Using migrated dependencies in an unmigrated app](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#using-migrated-dependencies-in-an-unmigrated-app)
+  * The default `RxPaginatedBuilder` constructor doesn't use any Material widgets and is not affected
+* Update `flutter_rx_bloc` to use version `8.0.0`
+* Add widget tests for `RxPaginatedBuilder`
+
 ## [5.0.1] September 20, 2024
 * Removed `flutter/cupertino` dependency from `PaginatedList` model
 * Updated the example project
