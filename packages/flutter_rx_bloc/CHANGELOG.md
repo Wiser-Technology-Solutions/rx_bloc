@@ -3,7 +3,8 @@
   * Dart `3.12` and Flutter `3.44` are now required
   * The core `flutter_rx_bloc` library now depends only on `package:flutter/widgets.dart`. Only the `rx_form` library (`RxTextFormFieldBuilder`, `RxInputDecorationData`) uses `material_ui`
   * `RxTextFormFieldBuilder` and `RxInputDecorationData` now expose `material_ui` types (e.g. `InputDecoration`). Apps still importing `package:flutter/material.dart` should migrate to `material_ui`. If you haven't migrated yet, see [Using migrated dependencies in an unmigrated app](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#using-migrated-dependencies-in-an-unmigrated-app)
-* Update `flutter_lints` to use version `6.0.0`
+* Update `flutter_lints` to use version `6.0.0` and apply its recommended rule set
+* `RxBlocListener` callbacks are no longer invoked after the widget is unmounted
 
 ## [7.0.0]
 * Update `rx_bloc` to use version `6.0.0`

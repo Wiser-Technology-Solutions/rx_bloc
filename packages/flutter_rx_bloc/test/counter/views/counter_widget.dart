@@ -6,9 +6,9 @@ import '../blocs/counter_bloc.dart';
 
 class CounterWidget extends StatelessWidget {
   const CounterWidget({
-    Key? key,
+    super.key,
     this.bloc,
-  }) : super(key: key);
+  });
 
   final CounterBlocType? bloc;
 

@@ -159,8 +159,8 @@ class RxFormFieldBuilder<B extends RxBlocTypeBase, T> extends StatefulWidget {
     required this.showErrorState,
     required this.builder,
     this.bloc,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   /// A [state] callback, which returns a [Stream] of values
   /// which are provided to the [builder] function in order to be

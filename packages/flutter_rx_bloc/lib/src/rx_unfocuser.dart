@@ -31,7 +31,7 @@ import 'package:flutter/widgets.dart';
 ///  * [RenderParagraph] - A render object that displays a paragraph of text.
 class RxUnfocuser extends StatefulWidget {
   ///Default constructor
-  const RxUnfocuser({Key? key, this.child}) : super(key: key);
+  const RxUnfocuser({super.key, this.child});
 
   /// The widget below this widget in the tree.
   ///
@@ -39,7 +39,7 @@ class RxUnfocuser extends StatefulWidget {
   final Widget? child;
 
   @override
-  _RxUnfocuserState createState() => _RxUnfocuserState();
+  State<RxUnfocuser> createState() => _RxUnfocuserState();
 }
 
 class _RxUnfocuserState extends State<RxUnfocuser> {
@@ -105,9 +105,9 @@ class _RxUnfocuserState extends State<RxUnfocuser> {
 class RxIgnoreUnfocuser extends SingleChildRenderObjectWidget {
   ///Default Constructor
   const RxIgnoreUnfocuser({
-    required Widget child,
-    Key? key,
-  }) : super(child: child, key: key);
+    required Widget super.child,
+    super.key,
+  });
 
   @override
   RxIgnoreUnfocuserRenderBox createRenderObject(BuildContext context) =>
@@ -133,9 +133,9 @@ class RxIgnoreUnfocuser extends SingleChildRenderObjectWidget {
 class RxForceUnfocuser extends SingleChildRenderObjectWidget {
   ///Default Constructor
   const RxForceUnfocuser({
-    required Widget child,
-    Key? key,
-  }) : super(child: child, key: key);
+    required Widget super.child,
+    super.key,
+  });
 
   @override
   RxForceUnfocuserRenderBox createRenderObject(BuildContext context) =>

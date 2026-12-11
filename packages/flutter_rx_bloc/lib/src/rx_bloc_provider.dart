@@ -50,14 +50,12 @@ class RxBlocProvider<T extends RxBlocTypeBase>
   /// Internal constructor responsible for creating the [RxBlocProvider].
   /// Used by the [RxBlocProvider] default and value constructors.
   const RxBlocProvider._({
-    required Create<T> create,
-    Key? key,
-    Dispose<T>? dispose,
+    required this._create,
+    super.key,
+    this._dispose,
     this.child,
     this.lazy,
-  })  : _create = create,
-        _dispose = dispose,
-        super(key: key, child: child);
+  }) : super(child: child);
 
   /// {@macro blocprovider}
   RxBlocProvider({

@@ -48,7 +48,6 @@ class CounterBloc extends $CounterBloc {
       _$setErrorEvent.map(Result<int>.error),
     ])
         .setResultStateHandler(this)
-        .doOnData(print)
         .bind(_countSubject)
         .addTo(_compositeSubscription);
   }

@@ -21,8 +21,8 @@ class RxResultBuilder<B extends RxBlocTypeBase, T> extends StatelessWidget {
     required this.buildError,
     required this.buildLoading,
     this.bloc,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   /// The BLoC state based on which this widget rebuilds itself
   final Stream<Result<T>> Function(B) state;

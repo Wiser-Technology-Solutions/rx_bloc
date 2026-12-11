@@ -114,23 +114,19 @@ class RxTextFormFieldBuilder<B extends RxBlocTypeBase>
     extends RxFormFieldBuilder<B, String> {
   ///The default constructor
   RxTextFormFieldBuilder({
-    required RxFormFieldState<B, String> state,
-    required RxFormFieldShowError<B> showErrorState,
+    required super.state,
+    required super.showErrorState,
     required RxTextFormFieldBuilderFunction<B> builder,
     required this.onChanged,
     this.decorationData = const RxInputDecorationData(),
     this.controller,
     this.obscureText = false,
     this.cursorBehaviour = RxTextFormFieldCursorBehaviour.start,
-    B? bloc,
-    Key? key,
+    super.bloc,
+    super.key,
   })  : textFormBuilder = builder,
         super(
-          key: key,
-          state: state,
-          showErrorState: showErrorState,
           builder: (_) => Container(),
-          bloc: bloc,
         );
 
   ///   A [onChanged] callback is required, this function is called every time

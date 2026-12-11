@@ -14,7 +14,7 @@ void main() {
 
 /// The app widget
 class CounterApp extends StatelessWidget {
-  const CounterApp({Key? key}) : super(key: key);
+  const CounterApp({super.key});
 
   // This widget is the root of your application.
   @override
@@ -31,7 +31,7 @@ class CounterApp extends StatelessWidget {
 /// The page widget
 class CounterPage extends StatelessWidget {
   /// Default constructor
-  const CounterPage({Key? key}) : super(key: key);
+  const CounterPage({super.key});
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -101,8 +101,8 @@ class ActionButton extends StatelessWidget {
     this.disabled = false,
     this.tooltip = '',
     this.loading = false,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   /// The button disable state, which removes the [onPress] and sets a color
   final bool disabled;
