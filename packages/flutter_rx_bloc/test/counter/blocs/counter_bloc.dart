@@ -43,10 +43,10 @@ class CounterBloc extends $CounterBloc {
     }
 
     Rx.merge([
-      _$setCountEvent.map((event) => Result<int>.success(1)),
-      _$setLoadingEvent.map((event) => Result<int>.loading()),
-      _$setErrorEvent.map(Result<int>.error),
-    ])
+          _$setCountEvent.map((event) => Result<int>.success(1)),
+          _$setLoadingEvent.map((event) => Result<int>.loading()),
+          _$setErrorEvent.map(Result<int>.error),
+        ])
         .setResultStateHandler(this)
         .bind(_countSubject)
         .addTo(_compositeSubscription);

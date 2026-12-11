@@ -1,8 +1,8 @@
 part of 'rx_form_field_builder.dart';
 
 ///the builder function
-typedef RxTextFormFieldBuilderFunction<B extends RxBlocTypeBase> = Widget
-    Function(RxTextFormFieldBuilderState<B> fieldState);
+typedef RxTextFormFieldBuilderFunction<B extends RxBlocTypeBase> =
+    Widget Function(RxTextFormFieldBuilderState<B> fieldState);
 
 ///the behaviour for when the text is changed by the reactive stream
 enum RxTextFormFieldCursorBehaviour {
@@ -124,10 +124,8 @@ class RxTextFormFieldBuilder<B extends RxBlocTypeBase>
     this.cursorBehaviour = RxTextFormFieldCursorBehaviour.start,
     super.bloc,
     super.key,
-  })  : textFormBuilder = builder,
-        super(
-          builder: (_) => Container(),
-        );
+  }) : textFormBuilder = builder,
+       super(builder: (_) => Container());
 
   ///   A [onChanged] callback is required, this function is called every time
   /// the [controller] receives a change from the generated text form field,
@@ -223,10 +221,7 @@ class RxTextFormFieldBuilderState<B extends RxBlocTypeBase>
 
     (_blocState as Stream<String>)
         .where((event) => event != controller.text)
-        .listen(
-          _onBlocStateEvent,
-          onError: (exception) {},
-        )
+        .listen(_onBlocStateEvent, onError: (exception) {})
         .addTo(_compositeSubscription);
   }
 

@@ -5,10 +5,7 @@
 ///   * [Exception], which handles general Exceptions
 class RxFieldException<T> implements Exception {
   ///the default constructor, all members are required
-  const RxFieldException({
-    required this.error,
-    required this.fieldValue,
-  });
+  const RxFieldException({required this.error, required this.fieldValue});
 
   ///The value the form should be updated with in case of error
   ///used in order to NOT lose what has already been filled in

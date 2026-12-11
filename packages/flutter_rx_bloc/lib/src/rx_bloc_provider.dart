@@ -37,15 +37,8 @@ class RxBlocProvider<T extends RxBlocTypeBase>
   ///   value: RxBlocProvider.of<BlocA>(context),
   ///   child: ScreenA(),
   /// );
-  RxBlocProvider.value({
-    required T value,
-    Key? key,
-    Widget? child,
-  }) : this._(
-          key: key,
-          create: (_) => value,
-          child: child,
-        );
+  RxBlocProvider.value({required T value, Key? key, Widget? child})
+    : this._(key: key, create: (_) => value, child: child);
 
   /// Internal constructor responsible for creating the [RxBlocProvider].
   /// Used by the [RxBlocProvider] default and value constructors.
@@ -64,12 +57,12 @@ class RxBlocProvider<T extends RxBlocTypeBase>
     Widget? child,
     bool? lazy,
   }) : this._(
-          key: key,
-          create: create,
-          dispose: (_, bloc) => bloc.dispose(),
-          child: child,
-          lazy: lazy,
-        );
+         key: key,
+         create: create,
+         dispose: (_, bloc) => bloc.dispose(),
+         child: child,
+         lazy: lazy,
+       );
 
   /// [child] and its descendants which will have access to the `bloc`.
   final Widget? child;
@@ -97,8 +90,7 @@ class RxBlocProvider<T extends RxBlocTypeBase>
     try {
       return Provider.of<T>(context, listen: false);
     } on ProviderNotFoundException catch (_) {
-      throw FlutterError(
-        '''
+      throw FlutterError('''
         RxBlocProvider.of() called with a context that does not contain a Bloc of type $T.
         No ancestor could be found starting from the context that was passed to RxBlocProvider.of<$T>().
 
@@ -110,8 +102,7 @@ class RxBlocProvider<T extends RxBlocTypeBase>
         Bad: RxBlocProvider(create: (context) => $T()).
 
         The context used was: $context
-        ''',
-      );
+        ''');
     }
   }
 

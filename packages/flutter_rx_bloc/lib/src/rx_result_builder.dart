@@ -55,11 +55,12 @@ class RxResultBuilder<B extends RxBlocTypeBase, T> extends StatelessWidget {
     return StreamBuilder<Result<T>>(
       stream: state(block),
       builder: (buildContext, snapshot) {
-        final result = snapshot.connectionState == ConnectionState.active ||
+        final result =
+            snapshot.connectionState == ConnectionState.active ||
                 snapshot.connectionState == ConnectionState.done
             ? (snapshot.hasError
-                ? Result<T>.error(snapshot.asException()!)
-                : snapshot.data)
+                  ? Result<T>.error(snapshot.asException()!)
+                  : snapshot.data)
             : Result<T>.loading();
 
         switch (result) {

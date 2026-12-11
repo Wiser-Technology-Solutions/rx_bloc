@@ -45,11 +45,7 @@ void main() {
 
     testWidgets('Snapshot has no data', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: CounterWidget(
-            bloc: CounterBloc(),
-          ),
-        ),
+        MaterialApp(home: CounterWidget(bloc: CounterBloc())),
       );
 
       await tester.pumpAndSettle();

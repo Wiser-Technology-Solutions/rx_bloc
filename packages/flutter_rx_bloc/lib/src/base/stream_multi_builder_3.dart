@@ -4,8 +4,16 @@ import 'package:flutter/widgets.dart';
 /// region StreamMultiBuilder3
 
 /// StreamMultiBuilder3 works like a StreamBuilder managing three streams.
-class StreamMultiBuilder3<T1, T2, T3> extends _StreamMultiBuilderBase3<T1, T2,
-    T3, AsyncSnapshot<T1>, AsyncSnapshot<T2>, AsyncSnapshot<T3>> {
+class StreamMultiBuilder3<T1, T2, T3>
+    extends
+        _StreamMultiBuilderBase3<
+          T1,
+          T2,
+          T3,
+          AsyncSnapshot<T1>,
+          AsyncSnapshot<T2>,
+          AsyncSnapshot<T3>
+        > {
   /// Constructor accepting streams and initial data values
   StreamMultiBuilder3({
     required Stream<T1>? stream1,
@@ -17,19 +25,19 @@ class StreamMultiBuilder3<T1, T2, T3> extends _StreamMultiBuilderBase3<T1, T2,
     T2? initialData2,
     T3? initialData3,
   }) : super(
-          streamContainer1: _StreamContainer(
-            stream: stream1,
-            initialData: initialData1,
-          ),
-          streamContainer2: _StreamContainer(
-            stream: stream2,
-            initialData: initialData2,
-          ),
-          streamContainer3: _StreamContainer(
-            stream: stream3,
-            initialData: initialData3,
-          ),
-        );
+         streamContainer1: _StreamContainer(
+           stream: stream1,
+           initialData: initialData1,
+         ),
+         streamContainer2: _StreamContainer(
+           stream: stream2,
+           initialData: initialData2,
+         ),
+         streamContainer3: _StreamContainer(
+           stream: stream3,
+           initialData: initialData3,
+         ),
+       );
 
   /// Builder
   final AsyncWidgetBuilder<T1, T2, T3> builder;
@@ -40,8 +48,7 @@ class StreamMultiBuilder3<T1, T2, T3> extends _StreamMultiBuilderBase3<T1, T2,
     AsyncSnapshot<T1> currentSummary1,
     AsyncSnapshot<T2> currentSummary2,
     AsyncSnapshot<T3> currentSummary3,
-  ) =>
-      builder(context, currentSummary1, currentSummary2, currentSummary3);
+  ) => builder(context, currentSummary1, currentSummary2, currentSummary3);
 }
 
 /// endregion
@@ -96,24 +103,34 @@ class _StreamMultiBuilderBase3State<T1, T2, T3, S1, S2, S3>
 
   @override
   void didUpdateWidget(
-      _StreamMultiBuilderBase3<T1, T2, T3, S1, S2, S3> oldWidget) {
+    _StreamMultiBuilderBase3<T1, T2, T3, S1, S2, S3> oldWidget,
+  ) {
     super.didUpdateWidget(oldWidget);
     // Update subscriptions
     _subscriptionContainer1.update(
-        oldWidget.streamContainer1.stream, widget.streamContainer1, setState);
+      oldWidget.streamContainer1.stream,
+      widget.streamContainer1,
+      setState,
+    );
     _subscriptionContainer2.update(
-        oldWidget.streamContainer2.stream, widget.streamContainer2, setState);
+      oldWidget.streamContainer2.stream,
+      widget.streamContainer2,
+      setState,
+    );
     _subscriptionContainer3.update(
-        oldWidget.streamContainer3.stream, widget.streamContainer3, setState);
+      oldWidget.streamContainer3.stream,
+      widget.streamContainer3,
+      setState,
+    );
   }
 
   @override
   Widget build(BuildContext context) => widget.build(
-        context,
-        _subscriptionContainer1.summary,
-        _subscriptionContainer2.summary,
-        _subscriptionContainer3.summary,
-      );
+    context,
+    _subscriptionContainer1.summary,
+    _subscriptionContainer2.summary,
+    _subscriptionContainer3.summary,
+  );
 
   @override
   void dispose() {
@@ -129,10 +146,7 @@ class _StreamMultiBuilderBase3State<T1, T2, T3, S1, S2, S3>
 /// region _StreamContainer
 
 class _StreamContainer<T> extends _StreamContainerBase<T, AsyncSnapshot<T>> {
-  _StreamContainer({
-    required super.stream,
-    this.initialData,
-  });
+  _StreamContainer({required super.stream, this.initialData});
 
   final T? initialData;
 
@@ -151,8 +165,10 @@ class _StreamContainer<T> extends _StreamContainerBase<T, AsyncSnapshot<T>> {
 
   @override
   AsyncSnapshot<T> afterError(
-          AsyncSnapshot<T> current, Object error, StackTrace stackTrace) =>
-      AsyncSnapshot<T>.withError(ConnectionState.active, error, stackTrace);
+    AsyncSnapshot<T> current,
+    Object error,
+    StackTrace stackTrace,
+  ) => AsyncSnapshot<T>.withError(ConnectionState.active, error, stackTrace);
 
   @override
   AsyncSnapshot<T> afterDone(AsyncSnapshot<T> current) =>
@@ -212,19 +228,23 @@ class _StreamSubscriptionContainer<T, S> {
     _StateUpdateFunction setState,
   ) {
     if (streamContainer.stream != null) {
-      subscription = streamContainer.stream!.listen((T data) {
-        setState(() {
-          summary = streamContainer.afterData(summary, data);
-        });
-      }, onError: (Object error, StackTrace stackTrace) {
-        setState(() {
-          summary = streamContainer.afterError(summary, error, stackTrace);
-        });
-      }, onDone: () {
-        setState(() {
-          summary = streamContainer.afterDone(summary);
-        });
-      });
+      subscription = streamContainer.stream!.listen(
+        (T data) {
+          setState(() {
+            summary = streamContainer.afterData(summary, data);
+          });
+        },
+        onError: (Object error, StackTrace stackTrace) {
+          setState(() {
+            summary = streamContainer.afterError(summary, error, stackTrace);
+          });
+        },
+        onDone: () {
+          setState(() {
+            summary = streamContainer.afterDone(summary);
+          });
+        },
+      );
       summary = streamContainer.afterConnected(summary);
     }
   }
@@ -241,12 +261,13 @@ class _StreamSubscriptionContainer<T, S> {
 
 /// region AsyncWidgetBuilder and _StateUpdateFunction
 
-typedef AsyncWidgetBuilder<T1, T2, T3> = Widget Function(
-  BuildContext context,
-  AsyncSnapshot<T1> snapshot1,
-  AsyncSnapshot<T2> snapshot2,
-  AsyncSnapshot<T3> snapshot3,
-);
+typedef AsyncWidgetBuilder<T1, T2, T3> =
+    Widget Function(
+      BuildContext context,
+      AsyncSnapshot<T1> snapshot1,
+      AsyncSnapshot<T2> snapshot2,
+      AsyncSnapshot<T3> snapshot3,
+    );
 
 typedef _StateUpdateFunction = void Function(void Function());
 
@@ -260,7 +281,7 @@ typedef StreamContainerBase<T, S> = _StreamContainerBase<T, S>;
 
 /// Visible for testing
 @visibleForTesting
-typedef StreamMultiBuilderBase3<T1, T2, T3, S1, S2, S3>
-    = _StreamMultiBuilderBase3<T1, T2, T3, S1, S2, S3>;
+typedef StreamMultiBuilderBase3<T1, T2, T3, S1, S2, S3> =
+    _StreamMultiBuilderBase3<T1, T2, T3, S1, S2, S3>;
 
 /// endregion

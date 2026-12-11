@@ -41,9 +41,7 @@ void main() {
 
       expect(
         tester
-            .widget<Text>(
-              find.byKey(const Key(CounterResultWidget.countKey)),
-            )
+            .widget<Text>(find.byKey(const Key(CounterResultWidget.countKey)))
             .data,
         '1',
       );
@@ -54,9 +52,7 @@ void main() {
 
       expect(
         tester
-            .widget<Text>(
-              find.byKey(const Key(CounterResultWidget.errorKey)),
-            )
+            .widget<Text>(find.byKey(const Key(CounterResultWidget.errorKey)))
             .data,
         'Exception: error',
       );

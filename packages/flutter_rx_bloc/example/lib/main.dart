@@ -19,13 +19,13 @@ class CounterApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Counter sample',
-        theme: ThemeData(primarySwatch: Colors.blue),
-        home: RxBlocProvider<CounterBlocType>(
-          create: (ctx) => CounterBloc(CounterRepository()),
-          child: const CounterPage(),
-        ),
-      );
+    title: 'Counter sample',
+    theme: ThemeData(primarySwatch: Colors.blue),
+    home: RxBlocProvider<CounterBlocType>(
+      create: (ctx) => CounterBloc(CounterRepository()),
+      child: const CounterPage(),
+    ),
+  );
 }
 
 /// The page widget
@@ -35,53 +35,51 @@ class CounterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Counter sample')),
-        body: Center(
-          child: RxBlocListener<CounterBlocType, String>(
-            state: (bloc) => bloc.states.errors,
-            listener: _showError,
-            child: RxBlocBuilder<CounterBlocType, int>(
-              state: (bloc) => bloc.states.count,
-              builder: (context, snapshot, bloc) =>
-                  _buildCount(snapshot, context),
-            ),
-          ),
+    appBar: AppBar(title: const Text('Counter sample')),
+    body: Center(
+      child: RxBlocListener<CounterBlocType, String>(
+        state: (bloc) => bloc.states.errors,
+        listener: _showError,
+        child: RxBlocBuilder<CounterBlocType, int>(
+          state: (bloc) => bloc.states.count,
+          builder: (context, snapshot, bloc) => _buildCount(snapshot, context),
         ),
-        floatingActionButton: RxLoadingBuilder<CounterBlocType>(
-          state: (bloc) => bloc.states.isLoading,
-          builder: (context, isLoading, tag, bloc) => Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              ActionButton(
-                tooltip: 'Increment',
-                iconData: Icons.add,
-                onPressed: bloc.events.increment,
-                disabled: isLoading,
-                loading: isLoading && tag == CounterBloc.tagIncrement,
-              ),
-              const SizedBox(width: 16),
-              ActionButton(
-                tooltip: 'Decrement',
-                iconData: Icons.remove,
-                onPressed: bloc.events.decrement,
-                disabled: isLoading,
-                loading: isLoading && tag == CounterBloc.tagDecrement,
-              ),
-            ],
+      ),
+    ),
+    floatingActionButton: RxLoadingBuilder<CounterBlocType>(
+      state: (bloc) => bloc.states.isLoading,
+      builder: (context, isLoading, tag, bloc) => Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          ActionButton(
+            tooltip: 'Increment',
+            iconData: Icons.add,
+            onPressed: bloc.events.increment,
+            disabled: isLoading,
+            loading: isLoading && tag == CounterBloc.tagIncrement,
           ),
-        ),
-      );
+          const SizedBox(width: 16),
+          ActionButton(
+            tooltip: 'Decrement',
+            iconData: Icons.remove,
+            onPressed: bloc.events.decrement,
+            disabled: isLoading,
+            loading: isLoading && tag == CounterBloc.tagDecrement,
+          ),
+        ],
+      ),
+    ),
+  );
 
   StatelessWidget _buildCount(
     AsyncSnapshot<int> snapshot,
     BuildContext context,
-  ) =>
-      snapshot.hasData
-          ? Text(
-              snapshot.data.toString(),
-              style: Theme.of(context).textTheme.headlineMedium,
-            )
-          : Container();
+  ) => snapshot.hasData
+      ? Text(
+          snapshot.data.toString(),
+          style: Theme.of(context).textTheme.headlineMedium,
+        )
+      : Container();
 
   void _showError(BuildContext context, String errorMessage) =>
       ScaffoldMessenger.of(context).showSnackBar(
@@ -195,14 +193,17 @@ class CounterBloc extends $CounterBloc {
 
   /// Map increment and decrement events to `count` state
   @override
-  Stream<int> _mapToCountState() => Rx.merge<Result<int>>([
-        // On increment.
-        _$incrementEvent.switchMap(
-            (_) => _repository.increment().asResultStream(tag: tagIncrement)),
-        // On decrement.
-        _$decrementEvent.switchMap(
-            (_) => _repository.decrement().asResultStream(tag: tagDecrement)),
-      ])
+  Stream<int> _mapToCountState() =>
+      Rx.merge<Result<int>>([
+            // On increment.
+            _$incrementEvent.switchMap(
+              (_) => _repository.increment().asResultStream(tag: tagIncrement),
+            ),
+            // On decrement.
+            _$decrementEvent.switchMap(
+              (_) => _repository.decrement().asResultStream(tag: tagDecrement),
+            ),
+          ])
           // This automatically handles the error and loading state.
           .setResultStateHandler(this)
           // Provide success response only.

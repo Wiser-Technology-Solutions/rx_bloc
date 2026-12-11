@@ -6,8 +6,9 @@ import 'counter/blocs/test_bloc.dart';
 
 void main() {
   group('RxLoadingBuilder', () {
-    testWidgets('RxLoadingBuilder building based on loading states',
-        (tester) async {
+    testWidgets('RxLoadingBuilder building based on loading states', (
+      tester,
+    ) async {
       final text1 = 'Is loading';
       final text2 = 'Finished loading';
 
@@ -19,10 +20,8 @@ void main() {
           home: RxLoadingBuilder<TestBloc>(
             bloc: bloc,
             state: (bloc) => bloc.states.isLoadingWithTag,
-            builder: (context, loading, tag, bloc) => Text(
-              loading ? text1 : text2,
-              key: key,
-            ),
+            builder: (context, loading, tag, bloc) =>
+                Text(loading ? text1 : text2, key: key),
           ),
         ),
       );
@@ -50,10 +49,7 @@ void main() {
           home: RxLoadingBuilder<TestBloc>(
             bloc: bloc,
             state: (bloc) => bloc.states.isLoadingWithTag,
-            builder: (context, loading, tag, bloc) => Text(
-              tag,
-              key: key,
-            ),
+            builder: (context, loading, tag, bloc) => Text(tag, key: key),
           ),
         ),
       );

@@ -85,10 +85,7 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      expect(
-        find.text('-'),
-        findsNWidgets(2),
-      );
+      expect(find.text('-'), findsNWidgets(2));
     });
   });
   group('RxBlocMultiBuilder3 Test', () {
@@ -97,26 +94,31 @@ void main() {
         MaterialApp(
           home: RxBlocProvider<MultipleStatesBlocType>(
             create: (ctx) => MultipleStatesBloc('IS-1', 'IS-2', 'IS-3'),
-            child: RxBlocMultiBuilder3<MultipleStatesBlocType, String, String,
-                String>(
-              state1: (bloc) => bloc.states.state1,
-              state2: (bloc) => bloc.states.state2,
-              state3: (bloc) => bloc.states.state3,
-              builder: (context, snapshot1, snapshot2, snapshot3, bloc) =>
-                  Column(
-                children: [
-                  snapshot1.hasData
-                      ? Text(snapshot1.requireData)
-                      : const Text('-'),
-                  snapshot2.hasData
-                      ? Text(snapshot2.requireData)
-                      : const Text('-'),
-                  snapshot3.hasData
-                      ? Text(snapshot3.requireData)
-                      : const Text('-'),
-                ],
-              ),
-            ),
+            child:
+                RxBlocMultiBuilder3<
+                  MultipleStatesBlocType,
+                  String,
+                  String,
+                  String
+                >(
+                  state1: (bloc) => bloc.states.state1,
+                  state2: (bloc) => bloc.states.state2,
+                  state3: (bloc) => bloc.states.state3,
+                  builder: (context, snapshot1, snapshot2, snapshot3, bloc) =>
+                      Column(
+                        children: [
+                          snapshot1.hasData
+                              ? Text(snapshot1.requireData)
+                              : const Text('-'),
+                          snapshot2.hasData
+                              ? Text(snapshot2.requireData)
+                              : const Text('-'),
+                          snapshot3.hasData
+                              ? Text(snapshot3.requireData)
+                              : const Text('-'),
+                        ],
+                      ),
+                ),
           ),
         ),
       );
@@ -186,10 +188,7 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      expect(
-        find.text('-'),
-        findsNWidgets(3),
-      );
+      expect(find.text('-'), findsNWidgets(3));
     });
   });
 }
