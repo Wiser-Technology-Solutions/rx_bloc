@@ -20,13 +20,10 @@ dependencies:
   rxdart: ^0.28.0
 
 dev_dependencies:
-  build_runner: ^2.4.11
   clean_coverage: ^0.0.3
-  coverage: ^1.7.2
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  rx_bloc_generator: ^8.0.0
 
 flutter:
   uses-material-design: true
