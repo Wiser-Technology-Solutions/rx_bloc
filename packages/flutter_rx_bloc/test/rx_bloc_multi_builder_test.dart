@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'multi_builder_test_bloc/multiple_states_bloc.dart';
 

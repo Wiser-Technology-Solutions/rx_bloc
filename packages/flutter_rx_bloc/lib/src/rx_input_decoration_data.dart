@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [RxInputDecorationData] is a class which defines some additional
 ///input decoration not present in the [InputDecoration] class
