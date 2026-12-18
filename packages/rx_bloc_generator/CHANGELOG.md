@@ -1,3 +1,6 @@
+## [9.0.1]
+* Widen the `analyzer` (`>=8.0.0 <15.0.0`) and `build` (`>=3.0.0 <6.0.0`) constraints to support the latest `source_gen`, `build_runner` and `test` releases
+
 ## [9.0.0]
 * Update dependencies to the latest versions
 

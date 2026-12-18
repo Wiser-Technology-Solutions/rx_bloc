@@ -14,9 +14,7 @@ abstract class TestBlocStates {
 @RxBloc()
 class TestBloc extends $TestBloc {
   @override
-  Stream<LoadingWithTag> _mapToIsLoadingWithTagState() =>
-      _$setLoadingEvent.map((args) => LoadingWithTag(
-            loading: args.isLoading,
-            tag: args.tag,
-          ));
+  Stream<LoadingWithTag> _mapToIsLoadingWithTagState() => _$setLoadingEvent.map(
+    (args) => LoadingWithTag(loading: args.isLoading, tag: args.tag),
+  );
 }

@@ -34,8 +34,9 @@ void main() {
       verify(callbacks.onString(any, any)).called(1);
     });
 
-    testWidgets('listener is always called with true condition',
-        (tester) async {
+    testWidgets('listener is always called with true condition', (
+      tester,
+    ) async {
       final callbacks = MockCallbackFunctions();
 
       await tester.pumpWidget(
@@ -80,8 +81,9 @@ void main() {
       verify(callbacks.onString(any, 'two')).called(1);
     });
 
-    testWidgets('listener is called if the stream contains null values',
-        (tester) async {
+    testWidgets('listener is called if the stream contains null values', (
+      tester,
+    ) async {
       final callbacks = MockCallbackFunctions();
 
       await tester.pumpWidget(
@@ -96,62 +98,74 @@ void main() {
     });
 
     testWidgets(
-        'listener waiting callback is called without assigned initial value',
-        (tester) async {
-      final callbacks = MockCallbackFunctions();
+      'listener waiting callback is called without assigned initial value',
+      (tester) async {
+        final callbacks = MockCallbackFunctions();
 
-      await tester.pumpWidget(RxBlocListener<TestBloc, String>(
-        bloc: TestBloc(),
-        state: (bloc) => bloc.singleValueStream,
-        listener: callbacks.onString,
-        onWaiting: callbacks.onWaiting,
-      ));
+        await tester.pumpWidget(
+          RxBlocListener<TestBloc, String>(
+            bloc: TestBloc(),
+            state: (bloc) => bloc.singleValueStream,
+            listener: callbacks.onString,
+            onWaiting: callbacks.onWaiting,
+          ),
+        );
 
-      verify(callbacks.onWaiting(any, null)).called(1);
-    });
-
-    testWidgets(
-        'listener waiting callback is called with assigned initial value',
-        (tester) async {
-      final callbacks = MockCallbackFunctions();
-      final initialValue = 'initial';
-
-      await tester.pumpWidget(RxBlocListener<TestBloc, String>(
-        bloc: TestBloc(),
-        state: (bloc) => bloc.singleValueStream,
-        listener: callbacks.onString,
-        onWaiting: callbacks.onWaiting,
-        initialValue: initialValue,
-      ));
-
-      verify(callbacks.onWaiting(any, initialValue)).called(1);
-    });
+        verify(callbacks.onWaiting(any, null)).called(1);
+      },
+    );
 
     testWidgets(
-        'listener complete callback is called once stream is done emitting',
-        (tester) async {
+      'listener waiting callback is called with assigned initial value',
+      (tester) async {
+        final callbacks = MockCallbackFunctions();
+        final initialValue = 'initial';
+
+        await tester.pumpWidget(
+          RxBlocListener<TestBloc, String>(
+            bloc: TestBloc(),
+            state: (bloc) => bloc.singleValueStream,
+            listener: callbacks.onString,
+            onWaiting: callbacks.onWaiting,
+            initialValue: initialValue,
+          ),
+        );
+
+        verify(callbacks.onWaiting(any, initialValue)).called(1);
+      },
+    );
+
+    testWidgets(
+      'listener complete callback is called once stream is done emitting',
+      (tester) async {
+        final callbacks = MockCallbackFunctions();
+
+        await tester.pumpWidget(
+          RxBlocListener<TestBloc, String>(
+            bloc: TestBloc(),
+            state: (bloc) => bloc.singleValueStream,
+            listener: callbacks.onString,
+            onComplete: callbacks.onComplete,
+          ),
+        );
+
+        verify(callbacks.onComplete(any)).called(1);
+      },
+    );
+
+    testWidgets('listener error callback is called when stream emits error', (
+      tester,
+    ) async {
       final callbacks = MockCallbackFunctions();
 
-      await tester.pumpWidget(RxBlocListener<TestBloc, String>(
-        bloc: TestBloc(),
-        state: (bloc) => bloc.singleValueStream,
-        listener: callbacks.onString,
-        onComplete: callbacks.onComplete,
-      ));
-
-      verify(callbacks.onComplete(any)).called(1);
-    });
-
-    testWidgets('listener error callback is called when stream emits error',
-        (tester) async {
-      final callbacks = MockCallbackFunctions();
-
-      await tester.pumpWidget(RxBlocListener<TestBloc, String>(
-        bloc: TestBloc(),
-        state: (bloc) => bloc.exceptionStream,
-        listener: callbacks.onString,
-        onError: callbacks.onError,
-      ));
+      await tester.pumpWidget(
+        RxBlocListener<TestBloc, String>(
+          bloc: TestBloc(),
+          state: (bloc) => bloc.exceptionStream,
+          listener: callbacks.onString,
+          onError: callbacks.onError,
+        ),
+      );
 
       verify(callbacks.onError(any, any, any)).called(1);
       verifyNever(callbacks.onString(any, any));

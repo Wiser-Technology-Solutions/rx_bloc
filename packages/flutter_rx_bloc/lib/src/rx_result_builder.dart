@@ -21,8 +21,8 @@ class RxResultBuilder<B extends RxBlocTypeBase, T> extends StatelessWidget {
     required this.buildError,
     required this.buildLoading,
     this.bloc,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   /// The BLoC state based on which this widget rebuilds itself
   final Stream<Result<T>> Function(B) state;
@@ -55,11 +55,12 @@ class RxResultBuilder<B extends RxBlocTypeBase, T> extends StatelessWidget {
     return StreamBuilder<Result<T>>(
       stream: state(block),
       builder: (buildContext, snapshot) {
-        final result = snapshot.connectionState == ConnectionState.active ||
+        final result =
+            snapshot.connectionState == ConnectionState.active ||
                 snapshot.connectionState == ConnectionState.done
             ? (snapshot.hasError
-                ? Result<T>.error(snapshot.asException()!)
-                : snapshot.data)
+                  ? Result<T>.error(snapshot.asException()!)
+                  : snapshot.data)
             : Result<T>.loading();
 
         switch (result) {
