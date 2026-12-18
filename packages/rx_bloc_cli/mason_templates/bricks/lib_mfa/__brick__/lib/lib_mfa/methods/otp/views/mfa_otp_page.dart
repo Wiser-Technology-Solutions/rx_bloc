@@ -23,7 +23,7 @@ class MfaOtpPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
-          title: Text(context.l10n.featureOtp.otpPageTitle),
+          title: Text(context.l10n.otpPageTitle),
         ),
         body: SafeArea(
           child: SmsCodeProvider(
@@ -46,7 +46,7 @@ class MfaOtpPage extends StatelessWidget {
                 children: [
                   SmsPhoneNumberField(
                     builder: (context, number, onChanged) => TextFieldDialog(
-                      label: context.l10n.featureOtp.phoneNumber,
+                      label: context.l10n.phoneNumber,
                       value: number,
                       validator: OtpTextFieldValidator(),
                       translateError: (Object error) => null,
@@ -56,9 +56,9 @@ class MfaOtpPage extends StatelessWidget {
                   Column(
                     children: [
                       Text(
-                        context.l10n.featureOtp.hint,
+                        context.l10n.hint,
                         style:TextStyle(
-                          color: context.designSystem.colors.tintColor,
+                          color: context.designSystem.colors.colorScheme.outline,
                         ),
                       ),
                       SizedBox(height: context.designSystem.spacing.xs),
@@ -74,12 +74,12 @@ class MfaOtpPage extends StatelessWidget {
                         ResendCodeButton(
                           activeStateIcon: Icon(
                             Icons.send,
-                            color: context.designSystem.colors.primaryColor,
+                            color: context.designSystem.colors.colorScheme.primary,
                           ),
                           pressedStateIcon: Icon(
                             Icons.check_circle_outline,
                             color: context
-                                .designSystem.colors.pinSuccessBorderColor,
+                                .designSystem.colors.colorScheme.primary,
                           ),
                         ),
                         const ResendButtonTimer(),

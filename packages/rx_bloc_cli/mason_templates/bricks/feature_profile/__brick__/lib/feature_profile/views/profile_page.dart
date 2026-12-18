@@ -21,7 +21,8 @@ import '../../lib_change_language/ui_components/language_picker_button.dart'; {{
 import '../../lib_router/router.dart';{{/has_authentication}}
 import '../blocs/profile_bloc.dart';
 import '../extensions/push_notifications_extensions.dart';{{#has_authentication}}
-import '../ui_components/logout_action_button.dart';{{/has_authentication}}
+import '../ui_components/logout_action_button.dart';{{/has_authentication}}{{#enable_in_app_notifications}}
+ import '../../feature_in_app_notifications/ui_components/notification_action_button.dart';{{/enable_in_app_notifications}}
 
 
 class ProfilePage extends StatelessWidget {
@@ -37,7 +38,7 @@ class ProfilePage extends StatelessWidget {
               flexibleSpace: FlexibleSpaceBar(
                 title: Text(
                   'John Doe',
-                  style: context.designSystem.typography.h1Bold20,
+                  style: context.designSystem.typography.textTheme.headlineSmall,
                 ),
                 centerTitle: true,
                 background: Padding(
@@ -52,29 +53,33 @@ class ProfilePage extends StatelessWidget {
                       ),
                       child: CircleAvatar(
                         backgroundColor:
-                            context.designSystem.colors.primaryColor,
+                            context.designSystem.colors.colorScheme.primary,
                         radius: 50,
                         child: Icon(
                           context.designSystem.icons.avatar,
                           size: 75,
-                          color: context.designSystem.colors.circleAvatarColor,
+                          color: context.designSystem.colors.colorScheme.surface,
                         ),
                       ),
                     ),
                   ),
                 ),
               ),
-              {{#has_authentication}}
-              actions: const [
-                LogoutActionButton(),
+              actions: [ {{#has_authentication}}
+                const LogoutActionButton(),{{/has_authentication}} {{#enable_in_app_notifications}}
+                Padding(
+                  padding:
+                      EdgeInsets.only(right: context.designSystem.spacing.s),
+                  child: const NotificationActionButton(),
+                ),{{/enable_in_app_notifications}}
               ],
-              {{/has_authentication}}
+
             ),
             SliverList(
               delegate: SliverChildListDelegate([ {{#enable_feature_onboarding}}
                  AppListTile(
-                  featureTitle: context.l10n.featureOnboarding.changeEmail,
-                  featureSubtitle: context.l10n.featureOnboarding.manageEmail,
+                  featureTitle: context.l10n.changeEmail,
+                  featureSubtitle: context.l10n.manageEmail,
                   icon: context.designSystem.icons.accountIcon,
                   onTap: () =>
                       GoRouter.of(context).go(ChangeEmailRoute().routeLocation),
@@ -82,9 +87,9 @@ class ProfilePage extends StatelessWidget {
                 const AppDivider(),
                 AppListTile(
                   featureTitle:
-                      context.l10n.featureOnboarding.changePhoneNumber,
+                      context.l10n.changePhoneNumber,
                   featureSubtitle:
-                      context.l10n.featureOnboarding.managePhoneNumber,
+                      context.l10n.managePhoneNumber,
                   icon: context.designSystem.icons.phoneIcon,
                   onTap: () => GoRouter.of(context)
                       .push(const PhoneChangeRoute().location),
@@ -96,7 +101,7 @@ class ProfilePage extends StatelessWidget {
                   builder: (context, user, bloc) => AppListTile(
                     featureTitle: _buildPinButtonText(user, context),
                     icon: context.designSystem.icons.pin,
-                    featureSubtitle: context.l10n.libPinCode.pinCodeSubtitle,
+                    featureSubtitle: context.l10n.pinCodeSubtitle,
                     onTap: () => _onPinTileTap(context, user),
                   ),
                 ),
@@ -108,8 +113,7 @@ class ProfilePage extends StatelessWidget {
                       .read<ChangeLanguageBlocType>()
                       .events
                       .setCurrentLanguage(language),
-                  buttonText: context
-                      .l10n.featureProfile.profilePageChangeLanguageButton,
+                  buttonText: context.l10n.profilePageChangeLanguageButton,
                   translate: (model) => model.asText(context),
                 ),
                 const AppDivider(),
@@ -120,8 +124,8 @@ class ProfilePage extends StatelessWidget {
                       context.read<BiometricsLocalDataSource>(),
                   builder: (context, areEnabled, callback) => AppListTile(
                     onTap: () => callback(!areEnabled),
-                    featureTitle: context.l10n.libPinCode.biometricsTitle,
-                    featureSubtitle: context.l10n.libPinCode.biometricsSubtitle,
+                    featureTitle: context.l10n.biometricsTitle,
+                    featureSubtitle: context.l10n.biometricsSubtitle,
                     icon: context.designSystem.icons.fingerprint,
                     trailing: Switch(
                       value: areEnabled,
@@ -135,13 +139,10 @@ class ProfilePage extends StatelessWidget {
                   state: (bloc) => bloc.states.areNotificationsEnabled,
                   builder: (context, areNotificationsEnabled, bloc) =>
                       AppListTile(
-                    featureTitle: context
-                        .l10n.featureProfile.profilePageEnableNotificationText,
+                    featureTitle: context.l10n.profilePageEnableNotificationText,
                     featureSubtitle: areNotificationsEnabled.value
-                        ? context
-                            .l10n.featureProfile.notificationsSubtitleDeactivete
-                        : context
-                            .l10n.featureProfile.notificationsSubtitleActivete,
+                        ? context.l10n.notificationsSubtitleDeactivete
+                        : context.l10n.notificationsSubtitleActivete,
                     icon: areNotificationsEnabled.value
                         ? context.designSystem.icons.notificationsActive
                         : context.designSystem.icons.notificationsInactive,
@@ -171,7 +172,7 @@ class ProfilePage extends StatelessWidget {
                     builder: (context) => MessagePanelWidget(
                       isLoading: false,
                       message:
-                          context.l10n.featureOnboarding.phoneNumberUpdated,
+                          context.l10n.phoneNumberUpdated,
                       messageState: MessagePanelState.positive,
                     ),
                   ),
@@ -191,8 +192,8 @@ class ProfilePage extends StatelessWidget {
   String _buildPinButtonText(
       AsyncSnapshot<UserModel?> user, BuildContext context) =>
       user.data?.hasPin == true
-          ? context.l10n.libPinCode.changePin
-          : context.l10n.libPinCode.createPin;
+          ? context.l10n.changePin
+          : context.l10n.createPin;
 
   void _onPinTileTap(BuildContext context, AsyncSnapshot<UserModel?> user) {
     if (user.data != null && user.data!.hasPin) {
@@ -212,8 +213,8 @@ class ProfilePage extends StatelessWidget {
   ) async {
     if (user != null && user.lastPinAction != LastPinAction.none) {
      final message = user.lastPinAction == LastPinAction.update
-         ? context.l10n.libPinCode.pinUpdatedMessage
-         : context.l10n.libPinCode.pinCreatedMessage;
+         ? context.l10n.pinUpdatedMessage
+         : context.l10n.pinCreatedMessage;
       await showBlurredBottomSheet(
         context: context,
         configuration: const ModalConfiguration(safeAreaBottom: false),

@@ -1,4 +1,4 @@
-library rx_form;
+library;
 
 export 'src/rx_field_exception.dart';
 export 'src/rx_form_field_builder.dart';

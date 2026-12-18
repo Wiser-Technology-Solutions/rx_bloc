@@ -41,7 +41,6 @@ if [ "$project_type" == "all_enabled" ]; then
   --enable-login \
   --enable-social-logins \
   --enable-change-language \
-  --enable-remote-translations \
   --enable-dev-menu \
   --enable-patrol \
   --realtime-communication=sse \
@@ -52,7 +51,8 @@ if [ "$project_type" == "all_enabled" ]; then
   --enable-feature-qr-scanner \
   --enable-profile \
   --enable-feature-onboarding \
-  --enable-forgotten-password
+  --enable-forgotten-password \
+  --enable-in-app-notifications
 fi 
 
 if [ "$project_type" == "all_disabled" ]; then
@@ -64,7 +64,6 @@ if [ "$project_type" == "all_disabled" ]; then
   --no-enable-login \
   --no-enable-social-logins \
   --no-enable-change-language \
-  --no-enable-remote-translations \
   --no-enable-dev-menu \
   --no-enable-patrol \
   --realtime-communication=none \
@@ -75,7 +74,8 @@ if [ "$project_type" == "all_disabled" ]; then
   --no-enable-feature-qr-scanner \
   --no-enable-profile \
   --no-enable-feature-onboarding \
-  --no-enable-forgotten-password
+  --no-enable-forgotten-password \
+  --no-enable-in-app-notifications
 fi
 
 if [ "$project_type" == "without_showcase_features" ]; then
@@ -84,7 +84,6 @@ if [ "$project_type" == "without_showcase_features" ]; then
     --enable-login \
     --enable-social-logins \
     --enable-change-language \
-    --enable-remote-translations \
     --enable-dev-menu \
     --enable-patrol \
     --realtime-communication=sse \
@@ -98,5 +97,6 @@ if [ "$project_type" == "without_showcase_features" ]; then
     --no-enable-feature-deeplinks \
     --no-enable-feature-qr-scanner \
     --no-enable-feature-onboarding \
-    --no-enable-forgotten-password
+    --no-enable-forgotten-password \
+    --no-enable-in-app-notifications
 fi

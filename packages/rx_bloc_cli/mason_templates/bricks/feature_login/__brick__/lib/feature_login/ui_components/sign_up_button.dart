@@ -28,14 +28,14 @@ class SignUpButton extends StatelessWidget {
             child: Text.rich(
               textAlign: TextAlign.center,
               TextSpan(
-                text: context.l10n.featureLogin.dontHaveAccount,
-                style: context.designSystem.typography.h2Reg16
-                    .copyWith(color: context.designSystem.colors.dividerColor),
+                text: context.l10n.dontHaveAccount,
+                style: (context.designSystem.typography.textTheme.bodyLarge ?? const TextStyle())
+                    .copyWith(color: context.designSystem.colors.colorScheme.outline),
                 children: [
                   const TextSpan(text: ' '),
                   TextSpan(
-                    text: context.l10n.featureLogin.signUpLabel,
-                    style: context.designSystem.typography.h1Bold16,
+                    text: context.l10n.signUpLabel,
+                    style: context.designSystem.typography.textTheme.bodyLarge,
                   ),
                 ],
               ),

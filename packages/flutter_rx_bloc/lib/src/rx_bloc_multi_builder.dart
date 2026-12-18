@@ -39,12 +39,8 @@ class RxBlocMultiBuilder2<B extends RxBlocTypeBase, T1, T2>
 
   /// The [builder] callback which returns a widget, executed every time there
   /// is a change in the listened state
-  final Widget Function(
-    BuildContext,
-    AsyncSnapshot<T1>,
-    AsyncSnapshot<T2>,
-    B,
-  ) builder;
+  final Widget Function(BuildContext, AsyncSnapshot<T1>, AsyncSnapshot<T2>, B)
+  builder;
 
   /// Optional [bloc] parameter which can be supplied if the specified bloc type
   /// can't be found in the current widget tree. Useful if the widget is
@@ -108,7 +104,8 @@ class RxBlocMultiBuilder3<B extends RxBlocTypeBase, T1, T2, T3>
     AsyncSnapshot<T2>,
     AsyncSnapshot<T3>,
     B,
-  ) builder;
+  )
+  builder;
 
   /// Optional [bloc] parameter which can be supplied if the specified bloc type
   /// can't be found in the current widget tree. Useful if the widget is

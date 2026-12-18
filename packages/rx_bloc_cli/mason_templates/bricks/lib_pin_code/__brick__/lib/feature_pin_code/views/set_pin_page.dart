@@ -28,9 +28,9 @@ class SetPinPage extends StatelessWidget {
         appBar: AppBar(
           title: Text(
             pinModel.asTitle(context),
-            style: context.designSystem.typography.h1Reg22,
+            style: context.designSystem.typography.textTheme.titleLarge,
           ),
-          foregroundColor: context.designSystem.colors.pinAppBarColor,
+          foregroundColor: context.designSystem.colors.colorScheme.onSurface,
           forceMaterialTransparency: true,
         ),
         extendBodyBehindAppBar: true,
@@ -71,8 +71,8 @@ class SetPinPage extends StatelessWidget {
 
 extension on CreatePinModel {
   String asTitle(BuildContext context) => switch (this) {
-        CreatePinSetModel() => context.l10n.libPinCode.createPin,
-        CreatePinConfirmModel() => context.l10n.libPinCode.confirmPin,
+        CreatePinSetModel() => context.l10n.createPin,
+        CreatePinConfirmModel() => context.l10n.confirmPin,
         CreatePinCompleteModel() => '',
       };
 }

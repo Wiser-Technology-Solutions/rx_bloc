@@ -90,11 +90,6 @@ class GeneratorArguments
   @override
   bool get changeLanguageEnabled => _featureConfiguration.changeLanguageEnabled;
 
-  /// Remote translations
-  @override
-  bool get remoteTranslationsEnabled =>
-      _featureConfiguration.remoteTranslationsEnabled;
-
   /// Push notifications
   @override
   bool get pushNotificationsEnabled =>
@@ -119,6 +114,11 @@ class GeneratorArguments
   /// Forgotten Password feature
   @override
   bool get forgottenPassword => _featureConfiguration.forgottenPassword;
+
+  /// In-app notifications
+  @override
+  bool get inAppNotificationsEnabled =>
+      _featureConfiguration.inAppNotificationsEnabled;
 
   /// Dev menu
   @override

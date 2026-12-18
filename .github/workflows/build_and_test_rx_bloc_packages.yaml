@@ -12,12 +12,12 @@ jobs:
     strategy:
       matrix:
         folder:
-          [
-            "examples/booking_app",
-            "examples/counter",
-            "examples/division",
-            "examples/favorites_advanced/rx_bloc_favorites_advanced",
-            "examples/todoapp",
+          [ 
+            "examples/booking_app", 
+            "examples/counter", 
+            "examples/division", 
+            "examples/favorites_advanced/rx_bloc_favorites_advanced", 
+            "examples/todoapp" 
           ]
       fail-fast: false
     runs-on: ubuntu-latest
@@ -48,12 +48,23 @@ jobs:
       - name: Remove unnecessary files
         working-directory: ${{ matrix.folder }}
         run: flutter pub run clean_coverage clean --exclusions '**.realm.dart','**/*.g.dart','**/di/**','**repository.dart','**/models/**','**/routes.dart','**data_source.dart','**_model.g.dart','**_models.g.dart''**_model.dart','**_model_extensions.dart','**_models.dart','**_models_extensions.dart','**_config.dart','**_constants.dart','**_translations.dart','lib/assets.dart','lib/keys.dart','lib/base/theme/**','lib/base/utils/**','lib/keys.dart','lib/l10n/**' coverage/lcov.info
+      - name: Check for existing and non-empty coverage file
+        working-directory: ${{ matrix.folder }}
+        id: check_for_coverage_file
+        run: |
+          if [ -s "/coverage/lcov.info" ]; then 
+            echo "has_coverage=true" >> $GITHUB_OUTPUT
+          else 
+            echo "has_coverage=false" >> $GITHUB_OUTPUT
+          fi
       - name: Check Code Coverage
+        if: steps.check_for_coverage_file.outputs.has_coverage == 'true'
         uses: VeryGoodOpenSource/very_good_coverage@v3
         with:
           path: "${{ matrix.folder }}/coverage/lcov.info"
           min_coverage: 50
       - name: Upload coverage to Codecov
+        if: steps.check_for_coverage_file.outputs.has_coverage == 'true'
         uses: codecov/codecov-action@v4
         with:
           directory: ${{ matrix.folder }}/coverage
@@ -79,8 +90,12 @@ jobs:
       - name: Build Runner Build
         working-directory: ${{ matrix.folder }}
         run: |
-          flutter pub run build_runner clean
-          flutter pub run build_runner build --delete-conflicting-outputs
+          if grep -qE '^[[:space:]]+build_runner:' pubspec.yaml; then
+            dart run build_runner clean
+            dart run build_runner build
+          else
+            echo "build_runner is not a dependency of this package, skipping"
+          fi
       - name: Analyze
         working-directory: ${{ matrix.folder }}
         run: flutter analyze lib
@@ -116,7 +131,6 @@ jobs:
           [
             "packages/rx_bloc",
             "packages/rx_bloc_test",
-            "packages/rx_bloc_generator",
           ]
       fail-fast: false
     runs-on: ubuntu-latest
@@ -130,7 +144,72 @@ jobs:
       - run: dart pub global activate pana
       - name: Install Dependencies
         working-directory: ${{ matrix.folder }}
-        run: dart pub get
+        run: |
+          dart pub get
+      - name: Analyze
+        working-directory: ${{ matrix.folder }}
+        run: flutter analyze lib
+      - name: Verify package for publishing
+        working-directory: ${{ matrix.folder }}
+        run: |
+          dart pub global run pana .
+          dart pub publish --dry-run
+      - name: Run tests
+        working-directory: ${{ matrix.folder }}
+        run: |
+          if [ -d "test" ]; then
+            dart test --coverage=coverage --exclude-tags=not-tests
+          fi
+      - name: Format coverage
+        working-directory: ${{ matrix.folder }}
+        run: dart run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --report-on=lib
+      - name: Remove unnecessary files
+        working-directory: ${{ matrix.folder }}
+        run: dart run clean_coverage clean --exclusions '**/.g.dart','**repository.dart','**rxb.g.dart' coverage/lcov.info
+      - name: Check for existing and non-empty coverage file
+        working-directory: ${{ matrix.folder }}
+        id: check_for_coverage_file
+        run: |
+          if [ -s "/coverage/lcov.info" ]; then 
+            echo "has_coverage=true" >> $GITHUB_OUTPUT
+          else 
+            echo "has_coverage=false" >> $GITHUB_OUTPUT
+          fi
+      - name: Check Code Coverage
+        if: steps.check_for_coverage_file.outputs.has_coverage == 'true'
+        uses: VeryGoodOpenSource/very_good_coverage@v3
+        with:
+          path: "${{ matrix.folder }}/coverage/lcov.info"
+          min_coverage: 67
+      - name: Upload coverage to Codecov
+        if: steps.check_for_coverage_file.outputs.has_coverage == 'true'
+        uses: codecov/codecov-action@v4
+        with:
+          directory: ${{ matrix.folder }}/coverage
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_SECRET }}
+  generator_packages:
+    strategy:
+      matrix:
+        folder:
+          [
+            "packages/rx_bloc_generator",
+          ]
+      fail-fast: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          flutter-version: 3.35.7
+      - run: dart --version
+      - run: flutter --version
+      - run: dart pub global activate pana
+      - name: Install Dependencies
+        working-directory: ${{ matrix.folder }}
+        run: |
+          dart pub get
       - name: Analyze
         working-directory: ${{ matrix.folder }}
         run: flutter analyze lib

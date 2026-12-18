@@ -8,15 +8,17 @@ class _EventMethod implements _BuilderContract {
 
   @override
   Method build() => Method.returnsVoid(
-        (b) => b
-          ..docs.addAll(['']) // A new line
-          ..annotations.add(
-            refer('override'),
-          )
-          ..name = method.name
-          ..requiredParameters.addAll(method.parameters.whereRequired().clone())
-          ..optionalParameters.addAll(method.parameters.whereOptional().clone())
-          ..lambda = true
-          ..body = method.buildBody(),
-      );
+    (b) => b
+      ..docs.addAll(['']) // A new line
+      ..annotations.add(refer('override'))
+      ..name = method.name
+      ..requiredParameters.addAll(
+        method.formalParameters.whereRequired().clone(),
+      )
+      ..optionalParameters.addAll(
+        method.formalParameters.whereOptional().clone(),
+      )
+      ..lambda = true
+      ..body = method.buildBody(),
+  );
 }

@@ -1,3 +1,35 @@
+## [6.1.4]
+* Updated AI agent rules and skills
+* Convert sync translation tool from python to dart
+
+## [6.1.3]
+* Updated AI agent rules and skills
+* Updated generated project dependencies
+* Updated default theme of generated project
+
+## [6.1.2]
+* Updated AI agent rules and skills
+
+## [6.1.1]
+* Updated design system colors and typography to use unified ColorScheme and TextTheme approach
+* Updated dev menu internals: replace Alice with [Talker][talker_pkg]
+* Fixed patrol integration tests
+
+## [6.1.0]
+* Add `--enable-in-app-notifications` flag to configure In App Notification flows in the generated project, including periodic pings from server using SSE
+* Add Cursor agent rules and skills, Copilot instructions to provide context for working with rx_bloc_cli and generated project
+
+## [6.0.0]
+Contains breaking changes:
+* Removed the `--enable-remote-translations` flag from the CLI
+* Remote translation functionality is now removed from the generated project
+* `r_flutter` dependency is removed from the generated project as it is no longer maintained
+* Update generated project's dependencies to the latest versions
+* Fix issue with interactive mode where arguments were read twice
+
+## [5.5.4]
+* Fix generated project not properly compiling due to old dependencies
+
 ## [5.5.3]
 * Support `flutter 3.32`
 * Bug fixes and stability improvements:
@@ -326,3 +358,4 @@ Contains breaking changes
 [mfa_doc_url]:https://github.com/Prime-Holding/rx_bloc/blob/master/packages/rx_bloc_cli/example/docs/mfa.md
 [patrol_integration_test_url]: https://github.com/Prime-Holding/rx_bloc/blob/master/packages/rx_bloc_cli/example/docs/patrol_integration_test.md
 [alchemist_url]: https://pub.dev/packages/alchemist
+[talker_pkg]: https://pub.dev/packages/talker

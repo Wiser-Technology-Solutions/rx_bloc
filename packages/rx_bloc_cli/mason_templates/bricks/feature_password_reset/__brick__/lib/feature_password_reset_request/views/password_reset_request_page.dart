@@ -38,13 +38,13 @@ class PasswordResetRequestPage extends StatelessWidget {
                     ),
                     SizedBox(height: context.designSystem.spacing.s),
                     Text(
-                      context.l10n.featurePasswordReset.passwordReset,
-                      style: context.designSystem.typography.h1Med32,
+                      context.l10n.passwordReset,
+                      style: context.designSystem.typography.textTheme.displayMedium,
                     ),
                     SizedBox(height: context.designSystem.spacing.xs),
                     Text(
-                      context.l10n.featurePasswordReset.requestPageHeader,
-                      style: context.designSystem.typography.h2Reg16,
+                      context.l10n.requestPageHeader,
+                      style: context.designSystem.typography.textTheme.bodyLarge,
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: context.designSystem.spacing.l),
@@ -79,9 +79,9 @@ class PasswordResetRequestPage extends StatelessWidget {
         controller: fieldState.controller,
         textInputAction: TextInputAction.done,
         decoration: fieldState.decoration.copyWith(
-          labelText: context.l10n.field.email,
-          hintText: context.l10n.featureLogin.emailHint,
-          hintStyle: context.designSystem.typography.h2Reg16,
+          labelText: context.l10n.email,
+          hintText: context.l10n.emailHint,
+          hintStyle: context.designSystem.typography.textTheme.bodyLarge,
         ),
       );
 
@@ -95,6 +95,6 @@ class PasswordResetRequestPage extends StatelessWidget {
             ? ButtonStateModel.loading
             : ButtonStateModel.enabled,
         onPressed: bloc.events.request,
-        text: context.l10n.featurePasswordReset.request,
+        text: context.l10n.request,
       );
 }

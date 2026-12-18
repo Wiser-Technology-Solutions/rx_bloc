@@ -1,4 +1,4 @@
-library rx_bloc_list;
+library;
 
 export 'extensions.dart';
 export 'models.dart';

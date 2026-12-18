@@ -4,7 +4,8 @@ import 'package:provider/provider.dart';
 import '../../app_extensions.dart';
 import '../../base/common_ui_components/app_error_widget.dart';
 import '../../base/extensions/error_model_field_translations.dart';
-import '../../base/models/errors/error_model.dart';
+import '../../base/models/errors/error_model.dart';{{#enable_in_app_notifications}}
+import '../../feature_in_app_notifications/ui_components/notification_action_button.dart';{{/enable_in_app_notifications}}
 import '../blocs/dashboard_bloc.dart';
 
 class DashboardPage extends StatelessWidget {
@@ -17,7 +18,11 @@ class DashboardPage extends StatelessWidget {
             IconButton(
               icon: Icon(context.designSystem.icons.reload),
               onPressed: context.read<DashboardBlocType>().events.fetchData,
-            ),
+            ),{{#enable_in_app_notifications}}
+            Padding(
+              padding: EdgeInsets.only(right: context.designSystem.spacing.s),
+              child: NotificationActionButton(),
+            ),{{/enable_in_app_notifications}}
           ],
         ),
         body: Column(
@@ -98,14 +103,14 @@ class _DashboardSuccessWidgetState extends State<_DashboardSuccessWidget> {
                 SizedBox(height: context.designSystem.spacing.s),
                 Text(
                   context.l10n.dashboard,
-                  style: context.designSystem.typography.h1Med32,
+                  style: context.designSystem.typography.textTheme.displayMedium,
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: context.designSystem.spacing.xs),
                 Text(
                   widget.text,
                   textAlign: TextAlign.center,
-                  style: context.designSystem.typography.h2Reg16,
+                  style: context.designSystem.typography.textTheme.bodyLarge,
                 ),
               ],
             ),

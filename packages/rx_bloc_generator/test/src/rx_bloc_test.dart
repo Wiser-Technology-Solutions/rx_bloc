@@ -11,6 +11,8 @@ import 'package:test/test.dart';
 
 part 'test_utilities.dart';
 
+void main() {}
+
 @ShouldGenerate(r'''
 part of 'rx_bloc_test.dart';
 
@@ -350,8 +352,11 @@ typedef _WithPositionalAnd2OptionalEventArgs = ({int pp, int? op1, int? op2});
 typedef _WithPositionalAnd2NamedEventArgs = ({int pp, int? np1, int? np2});
 
 // ignore: unused_element
-typedef _WithPositionalAnd1Named1RequiredEventArgs =
-    ({int pp, int? np1, int np2});
+typedef _WithPositionalAnd1Named1RequiredEventArgs = ({
+  int pp,
+  int? np1,
+  int np2,
+});
 
 // ignore: unused_element
 typedef _WithTwoNamedRequiredEventArgs = ({int nr, bool nr2});
@@ -363,8 +368,10 @@ typedef _WithAnnotationAnd2PositionalEventArgs = ({int pp1, int pp2});
 typedef _WithSeededPositionalAndOptionalEventArgs = ({int pp, int? op});
 
 // ignore: unused_element
-typedef _WithSeededTwoPositionalOptionalDefaultNullEventArgs =
-    ({int? p1, int? p2});
+typedef _WithSeededTwoPositionalOptionalDefaultNullEventArgs = ({
+  int? p1,
+  int? p2,
+});
 
 // ignore: unused_element
 typedef _WithSeededTwoPositionalOptionalEventArgs = ({int? p1, int? p2});
@@ -426,34 +433,19 @@ abstract class CounterBlocEvents {
   @RxBlocEvent(type: RxBlocEventType.behaviour, seed: 0)
   void withAnnotationAndPositional(int pp);
 
-  @RxBlocEvent(
-    type: RxBlocEventType.behaviour,
-    seed: (pp1: 1, pp2: 2),
-  )
+  @RxBlocEvent(type: RxBlocEventType.behaviour, seed: (pp1: 1, pp2: 2))
   void withAnnotationAnd2Positional(int pp1, int pp2);
 
-  @RxBlocEvent(
-    type: RxBlocEventType.behaviour,
-    seed: (pp: 1, op: 2),
-  )
+  @RxBlocEvent(type: RxBlocEventType.behaviour, seed: (pp: 1, op: 2))
   void withSeededPositionalAndOptional(int pp, [int? op]);
 
-  @RxBlocEvent(
-    type: RxBlocEventType.behaviour,
-    seed: (p1: null, p2: null),
-  )
+  @RxBlocEvent(type: RxBlocEventType.behaviour, seed: (p1: null, p2: null))
   void withSeededTwoPositionalOptionalDefaultNull([int? p1, int? p2]);
 
-  @RxBlocEvent(
-    type: RxBlocEventType.behaviour,
-    seed: (p1: 0, p2: 1),
-  )
+  @RxBlocEvent(type: RxBlocEventType.behaviour, seed: (p1: 0, p2: 1))
   void withSeededTwoPositionalOptional([int? p1, int? p2]);
 
-  @RxBlocEvent(
-    type: RxBlocEventType.behaviour,
-    seed: TestEnumParam.seed,
-  )
+  @RxBlocEvent(type: RxBlocEventType.behaviour, seed: TestEnumParam.seed)
   void withSeededPositionalEnum(TestEnumParam op);
 
   @RxBlocEvent(

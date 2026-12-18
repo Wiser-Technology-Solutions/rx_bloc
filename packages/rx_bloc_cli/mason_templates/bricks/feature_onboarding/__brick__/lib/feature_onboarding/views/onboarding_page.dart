@@ -32,7 +32,7 @@ class OnboardingPage extends StatelessWidget {
                     ),
                     AppErrorModalWidget<OnboardingBlocType>(
                       errorState: (bloc) => bloc.states.resumeOnboardingErrors,
-                      onRetry: (_, __) => context
+                      onRetry: (_, _) => context
                           .read<OnboardingBlocType>()
                           .events
                           .resumeOnboarding(),
@@ -44,13 +44,13 @@ class OnboardingPage extends StatelessWidget {
                     ),
                     SizedBox(height: context.designSystem.spacing.s),
                     Text(
-                      context.l10n.featureOnboarding.registerPageTitle,
-                      style: context.designSystem.typography.h1Med32,
+                      context.l10n.registerPageTitle,
+                      style: context.designSystem.typography.textTheme.displayMedium,
                     ),
                     SizedBox(height: context.designSystem.spacing.xs),
                     Text(
-                      context.l10n.featureOnboarding.registerCredentialsHint,
-                      style: context.designSystem.typography.h2Reg16,
+                      context.l10n.registerCredentialsHint,
+                      style: context.designSystem.typography.textTheme.bodyLarge,
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: context.designSystem.spacing.l),

@@ -22,7 +22,7 @@ class MfaPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
-          title: Text(context.l10n.featureMfa.appBarTitle),
+          title: Text(context.l10n.appBarTitle),
         ),
         body: Padding(
           padding: EdgeInsets.all(context.designSystem.spacing.s),
@@ -42,8 +42,8 @@ class MfaPage extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        context.l10n.featureMfa.changeAddressActionTitle,
-                        style: context.designSystem.typography.h2Med16,
+                        context.l10n.changeAddressActionTitle,
+                        style: context.designSystem.typography.textTheme.bodyLarge,
                       ),
                       SizedBox(height: context.designSystem.spacing.m),
                       RxBlocBuilder<UserAccountBlocType, UserModel?>(
@@ -59,8 +59,8 @@ class MfaPage extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        context.l10n.featureMfa.changeAddressActionDescription,
-                        style: context.designSystem.typography.h3Med11,
+                        context.l10n.changeAddressActionDescription,
+                        style: context.designSystem.typography.textTheme.labelSmall,
                       ),
                     ],
                   ),
@@ -73,8 +73,8 @@ class MfaPage extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        context.l10n.featureMfa.unlockActionTitle,
-                        style: context.designSystem.typography.h2Med16,
+                        context.l10n.unlockActionTitle,
+                        style: context.designSystem.typography.textTheme.bodyLarge,
                       ),
                       Center(
                        child: RxBlocBuilder<UserAccountBlocType, UserModel?>(
@@ -82,14 +82,14 @@ class MfaPage extends StatelessWidget {
                           builder: (context, user, bloc) => PrimaryButton(
                             onPressed: () => _handleUnlockButton(context, user),
                             child:
-                                Text(context.l10n.featureMfa.unlockButtonText),
+                                Text(context.l10n.unlockButtonText),
                           ),
                         ),
                       ),
                       SizedBox(height: context.designSystem.spacing.m),
                       Text(
-                        context.l10n.featureMfa.unlockActionDescription,
-                        style: context.designSystem.typography.h3Med11,
+                        context.l10n.unlockActionDescription,
+                        style: context.designSystem.typography.textTheme.labelSmall,
                       ),
                     ],
                   ),
@@ -106,8 +106,8 @@ class MfaPage extends StatelessWidget {
         configuration: const ModalConfiguration(
           showCloseButton: false,
         ),
-        error: context.l10n.featureMfa.pinNotSetMessage,
-        retryButtonText: context.l10n.featureMfa.pinNotSetButtonText,
+        error: context.l10n.pinNotSetMessage,
+        retryButtonText: context.l10n.pinNotSetButtonText,
         retryCallback: (_) {
           context.pop();
           GoRouter.of(context).go(

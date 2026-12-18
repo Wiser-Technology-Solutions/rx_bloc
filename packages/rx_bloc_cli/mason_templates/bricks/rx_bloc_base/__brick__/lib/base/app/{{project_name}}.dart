@@ -13,8 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart'; {{#enable_change_language}}
 import 'package:widget_toolkit/language_picker.dart'; {{/enable_change_language}}
 
-import '../../assets.dart';{{#enable_remote_translations}}
-import '../../l10n/{{project_name}}_app_i18n.dart';{{/enable_remote_translations}}{{#analytics}}
+import '../../l10n/{{project_name}}_app_i18n.dart';{{#analytics}}
 import '../../lib_analytics/blocs/analytics_bloc.dart';{{/analytics}}{{#has_authentication}}{{#enable_pin_code}}
 import '../../lib_auth/blocs/user_account_bloc.dart';{{/enable_pin_code}}
 import '../../lib_auth/data_sources/remote/interceptors/auth_interceptor.dart';{{/has_authentication}} {{#enable_change_language}}
@@ -220,7 +219,6 @@ class __MyMaterialAppState extends State<_MyMaterialApp> {
       {{#enable_dev_menu}}
       if (EnvironmentConfig.enableDevMenu) {
         return AppDevMenuGestureDetectorWithDependencies(
-          navigatorKey: AppRouter.rootNavigatorKey,
           child: materialApp,
         );
       }{{/enable_dev_menu}}
@@ -237,12 +235,11 @@ Widget _buildMaterialApp(BuildContext context) => MaterialApp.router(
        title: '{{#titleCase}}{{project_name}}{{/titleCase}}',
        theme: {{project_name.pascalCase()}}Theme.buildTheme(DesignSystem.light()),
        darkTheme: {{project_name.pascalCase()}}Theme.buildTheme(DesignSystem.dark()),
-       localizationsDelegates: const [ {{#enable_remote_translations}}
-         AppI18n.delegate,{{/enable_remote_translations}}{{^enable_remote_translations}}
-         I18n.delegate,{{/enable_remote_translations}}
+       localizationsDelegates: const [ 
+        AppI18n.delegate,
          ...GlobalMaterialLocalizations.delegates,
        ],
-       supportedLocales: I18n.supportedLocales,
+       supportedLocales: AppI18n.delegate.supportedLocales,
        locale: _locale,
        routerConfig: context.read<AppRouter>().router,
        debugShowCheckedModeBanner: false,

@@ -32,7 +32,6 @@ void main() {
     );
     featureConfiguration = FeatureConfiguration(
       changeLanguageEnabled: true,
-      remoteTranslationsEnabled: true,
       analyticsEnabled: true,
       pushNotificationsEnabled: true,
       realtimeCommunicationEnabled: true,
@@ -44,6 +43,7 @@ void main() {
       profileEnabled: true,
       onboardingEnabled: true,
       forgottenPassword: true,
+      inAppNotificationsEnabled: true,
     );
     showcaseConfiguration = ShowcaseConfiguration(
       counterEnabled: true,

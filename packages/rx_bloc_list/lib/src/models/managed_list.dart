@@ -19,11 +19,7 @@ enum ManageOperation {
 
 /// A class containing the list along with the managed [Identifiable] object.
 class ManagedList<T extends Identifiable> {
-  ManagedList(
-    this.list, {
-    required this.identifiable,
-    required this.operation,
-  });
+  ManagedList(this.list, {required this.identifiable, required this.operation});
 
   /// The managed operation of the [identifiable] object
   final ManageOperation operation;

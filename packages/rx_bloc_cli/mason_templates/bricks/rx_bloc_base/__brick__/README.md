@@ -34,52 +34,52 @@ Before you start working on your app, make sure you familiarize yourself with th
 *Note:* The app contains features that request data from API endpoints hosted on a local server. For the app to function properly, make sure the local server is up and running. For more info, check out the [server topic](#server).
 
 ## Project structure
-| Classes and Libraries                            | Description                                                                                                   |
-|---------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| **Application-Specific Classes**                  |                                                                                                               |
-| lib/base/app                                  | The root widget used in the application entry points (main.dart, main_sit.dart, etc.)                         |
-| lib/base/app/config                           | Environment-specific configurations and application-specific constants.                                      |
-| lib/base/app/initialization                   | Initialization of Firebase, Push Notifications, Preferred Orientation, etc.                                    |
-| lib/base/data_sources/local                   | Application-wide local data sources, such as shared preferences, secured storage, etc.                                  |
-| lib/base/data_sources/remote                  | Application-wide remote data sources such as APIs. Here is placed all retrofit code.                                    |
-| lib/base/theme/design_system                  | A catalog of colors, gradients, images (light and dark mode), and spacing used in the Flutter theme and widgets.        |
-| lib/base/common_mappers 	                  | Application-wide mappers, responsible for mapping DTOs to business models such as Dio error mapper, platform error mapper, etc. |
-| lib/base/common_ui_components                 | Application-wide reusable widgets (buttons, controls, list tiles, etc.)                                                |
-| lib/base/data_sources/remote/interceptors	  | Custom interceptors that can monitor, rewrite, and retry calls.                                                 |
-| lib/base/data_sources/remote/http_clinets     | Application-wide HTTP clients.                                                                                        |
-| lib/base/common_blocs                         | Generic purpose BLoC classes used in more than one feature.                                                    |
-| lib/base/common_services                      | Generic purpose service classes used in more than one feature.                                                 |
-| lib/base/repositories                         | Repository classes of the application.                                                                        |
-| lib/base/models                               | Business model classes of the application.                                                                        |
-| lib/base/extensions                           | Application-specific utility functions.                                                                      |
-| lib/base/di                                   | Application-wide dependency injection. All classes (BLoC, services, repositories, design system, config and data sources) are accessible from within each feature or project library. |
-| **Library-Specific Classes**                     |                                                                                                               |
-| lib/library_{name}                             | Library-specific UI components.                                                                               |
-| lib/library_{name}/models                      | Business models representing the success and error state of this library.                                      |
-| lib/library_{name}/blocs                       | Business Logic Component that manages the library-specific state.                                              |
-| lib/library_{name}/services                    | Pure Dart classes responsible for domain-specific business logic of this library.                              |
-| lib/library_{name}/repositories                | Pure Dart classes responsible for data provisioning regardless of the data source of this library.             |
-| lib/library_{name}/data_sources                | Classes responsible for storing and retrieving data of this library.                                           |
-| `Note:`                                           | A library may, or may not contain all components described above based on its needs. This structure should be treated as a guideline.                                            |
-| **Feature-Specific Classes**                     |                                                                                                               |
-| lib/feature_{name}                             | Feature-specific UI components.                                                                              |
-| lib/feature_{name}/models                      | Business models representing the success and error state of this feature.                                      |
-| lib/feature_{name}/blocs                       | Business Logic Component that manages the feature-specific state.                                              |
-| lib/feature_{name}/services                    | Pure Dart classes responsible for domain-specific business logic of this feature.                              |
-| `Note:`                                           | A feature may, or may not contain models based on its needs.                                                  |
-| **Application-Specific Libraries**               |                                                                                                               |
-| lib/lib_auth                                    | The OAuth2 (JWT) based authentication and token management library.                                           |{{#enable_social_logins}}
-| lib/lib_social_logins                           | Authentication with Apple, Google and Facebook library.                                                        |{{/enable_social_logins}}
-| lib/lib_permissions                             | The ACL based library that handles all the in-app routes and custom actions as well.                           |
-| lib/lib_router                                  | Generally available router related classes. The main router of the app is lib/lib_router/routers/router.dart.  |
-| lib/lib_router/routes                           | Declarations of all nested pages in the application are located here.                                          |{{#enable_dev_menu}}
-| lib/lib_dev_menu                                | A library that helps application debugging by easily set and access proxy debugging services Charles and Alice. |{{/enable_dev_menu}}{{#enable_pin_code}}
-| lib/lib_pin_code                                | Contains a number of useful widgets that can help you with building pin code with biometrics screens.           |{{/enable_pin_code}}{{#enable_feature_otp}}
-| **Pre-Built Features**                          |                                                                                                               |
-| lib/feature_otp                                 | Contains a number of useful widgets that can help you with building SMS/pin code screens or workflows for your app. |{{/enable_feature_otp}}{{#cicd}}
-| **DevOps**                                     |                                                                                                               |
-| fastlane                                       | Fastlane directory containing Fastfile configuration.                                                        |
-| devops                                         | DevOps related files (build/deployment credentials, certificates, provisioning profiles, build artifacts, etc.). |
+| Classes and Libraries                      | Description                                                                                                                                                                           |
+|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Application-Specific Classes**           |                                                                                                                                                                                       |
+| lib/base/app                               | The root widget used in the application entry points (main.dart, main_sit.dart, etc.)                                                                                                 |
+| lib/base/app/config                        | Environment-specific configurations and application-specific constants.                                                                                                               |
+| lib/base/app/initialization                | Initialization of Firebase, Push Notifications, Preferred Orientation, etc.                                                                                                           |
+| lib/base/data_sources/local                | Application-wide local data sources, such as shared preferences, secured storage, etc.                                                                                                |
+| lib/base/data_sources/remote               | Application-wide remote data sources such as APIs. Here is placed all retrofit code.                                                                                                  |
+| lib/base/theme/design_system               | A catalog of colors, gradients, images (light and dark mode), and spacing used in the Flutter theme and widgets.                                                                      |
+| lib/base/common_mappers 	                  | Application-wide mappers, responsible for mapping DTOs to business models such as Dio error mapper, platform error mapper, etc.                                                       |
+| lib/base/common_ui_components              | Application-wide reusable widgets (buttons, controls, list tiles, etc.)                                                                                                               |
+| lib/base/data_sources/remote/interceptors	 | Custom interceptors that can monitor, rewrite, and retry calls.                                                                                                                       |
+| lib/base/data_sources/remote/http_clients  | Application-wide HTTP clients.                                                                                                                                                        |
+| lib/base/common_blocs                      | Generic purpose BLoC classes used in more than one feature.                                                                                                                           |
+| lib/base/common_services                   | Generic purpose service classes used in more than one feature.                                                                                                                        |
+| lib/base/repositories                      | Repository classes of the application.                                                                                                                                                |
+| lib/base/models                            | Business model classes of the application.                                                                                                                                            |
+| lib/base/extensions                        | Application-specific utility functions.                                                                                                                                               |
+| lib/base/di                                | Application-wide dependency injection. All classes (BLoC, services, repositories, design system, config and data sources) are accessible from within each feature or project library. |
+| **Library-Specific Classes**               |                                                                                                                                                                                       |
+| lib/library_{name}                         | Library-specific UI components.                                                                                                                                                       |
+| lib/library_{name}/models                  | Business models representing the success and error state of this library.                                                                                                             |
+| lib/library_{name}/blocs                   | Business Logic Component that manages the library-specific state.                                                                                                                     |
+| lib/library_{name}/services                | Pure Dart classes responsible for domain-specific business logic of this library.                                                                                                     |
+| lib/library_{name}/repositories            | Pure Dart classes responsible for data provisioning regardless of the data source of this library.                                                                                    |
+| lib/library_{name}/data_sources            | Classes responsible for storing and retrieving data of this library.                                                                                                                  |
+| `Note:`                                    | A library may, or may not contain all components described above based on its needs. This structure should be treated as a guideline.                                                 |
+| **Feature-Specific Classes**               |                                                                                                                                                                                       |
+| lib/feature_{name}                         | Feature-specific UI components.                                                                                                                                                       |
+| lib/feature_{name}/models                  | Business models representing the success and error state of this feature.                                                                                                             |
+| lib/feature_{name}/blocs                   | Business Logic Component that manages the feature-specific state.                                                                                                                     |
+| lib/feature_{name}/services                | Pure Dart classes responsible for domain-specific business logic of this feature.                                                                                                     |
+| `Note:`                                    | A feature may, or may not contain models based on its needs.                                                                                                                          |
+| **Application-Specific Libraries**         |                                                                                                                                                                                       |
+| lib/lib_auth                               | The OAuth2 (JWT) based authentication and token management library.                                                                                                                   |{{#enable_social_logins}}
+| lib/lib_social_logins                      | Authentication with Apple, Google and Facebook library.                                                                                                                               |{{/enable_social_logins}}
+| lib/lib_permissions                        | The ACL based library that handles all the in-app routes and custom actions as well.                                                                                                  |
+| lib/lib_router                             | Generally available router related classes. The main router of the app is lib/lib_router/routers/router.dart.                                                                         |
+| lib/lib_router/routes                      | Declarations of all nested pages in the application are located here.                                                                                                                 |{{#enable_dev_menu}}
+| lib/lib_dev_menu                           | A library that helps application debugging by easily setting and accessing proxy debugging (Charles) and in-app HTTP logs ([Talker][talker_pkg_lnk]).                                 |{{/enable_dev_menu}}{{#enable_pin_code}}
+| lib/lib_pin_code                           | Contains a number of useful widgets that can help you with building pin code with biometrics screens.                                                                                 |{{/enable_pin_code}}{{#enable_feature_otp}}
+| **Pre-Built Features**                     |                                                                                                                                                                                       |
+| lib/feature_otp                            | Contains a number of useful widgets that can help you with building SMS/pin code screens or workflows for your app.                                                                   |{{/enable_feature_otp}}{{#cicd}}
+| **DevOps**                                 |                                                                                                                                                                                       |
+| fastlane                                   | Fastlane directory containing Fastfile configuration.                                                                                                                                 |
+| devops                                     | DevOps related files (build/deployment credentials, certificates, provisioning profiles, build artifacts, etc.).                                                                      |
 {{/cicd}}
 
 ## Architecture
@@ -276,44 +276,30 @@ For more an in depth explanation of manual feature creation, check out the [Manu
 
 Your app supports [localization][localization_lnk] out of the box.
 
-You define localizations by adding a translation file in the `lib/l10n/arb/[language_code].arb` directory. The `language_code` represents the code of the language you want to support (`en`, `zh`,`de`, ...). Inside that file, in JSON format, you define key-value pairs for your strings. **Make sure that all your translation files contain the same keys!**
+You define localizations by adding translation files in the `lib/l10n/sources/` directory. Translations are organized by feature, allowing you to maintain separate ARB files for different parts of your app. The naming convention follows the pattern `[feature]_[language_code].arb` or `intl_[language_code].arb` for app-level translations. The `language_code` represents the code of the language you want to support (`en`, `zh`, `de`, ...). Inside each file, in JSON format, you define key-value pairs for your strings. **Make sure that all your translation files for the same language contain the same keys!**
 
-If there are new keys added to the main translation file they can be propagated to the others by running the `bin/sync_translations.py` script. This script depends on the `pyyaml` library. If your python distribution does not include it you can install it by running `pip3 install pyyaml`.
+**Important**: Translation keys must be unique across all ARB files. If the same key appears in multiple files, the merge process will result in conflicts. It is recommended to use feature references in your keys to avoid collisions. For example, use `counterTitle` instead of just `title` for a counter feature, or `loginButton` instead of `button` for a login feature.
 
-Upon rebuild, your translations are auto-generated inside `lib/assets.dart`. In order to use them, you need to import the `l10n.dart` file from `lib/l10n/l10n.dart` and then access the translations from your BuildContext via `context.l10n.someTranslationKey` or `context.l10n.featureName.someTranslationKey`.
+If there are new keys added to the main translation file they can be propagated to the others by running `dart run bin/sync_translations.dart` from the project root directory.
 
-#### Remote localization lookup
+To merge the feature-specific ARB files and generate the localization code, run the `bin/gen_l10n.sh` script. This script will:
+1. Merge all ARB files from `lib/l10n/sources/` into consolidated files in `lib/l10n/`
+2. Generate the Dart localization code using `intl_utils`
 
-Localization lookups are also supported. That means that you can request any remote localizations from a dedicated translations endpoint at app start (by default, all remote localizations are fetched during the splash screen). Grabbing any remote localization for existing features will replace the local translations with new ones.
+**Note**: Before running the merge script, make sure to update the `locales` list in `bin/merge_arb_files.dart` to reflect all the locales used in your app. The default list is `['en', 'bg']`, but you should modify it to include all language codes you support (e.g., `['en', 'bg', 'de', 'fr']`).
 
-The endpoint retrieving the updated translations should return an object containing key-value pairs (under the `translations` key) where the key is the language code, while the value is a translation file object containing values to be overwritten.
+The generated translations are available in `lib/l10n/generated/`. In order to use them, you need to import the `l10n.dart` file from `lib/l10n/l10n.dart` and then access the translations from your BuildContext via `context.l10n.someTranslationKey`.
 
-Example response:
-```json
-{
-   "translations":{
-      "en":{
-         "_ok":"Okay",
-         "login___logIn":"Login via email"
-      },
-      "bg":{
-         "_ok":"ok",
-         "login___logIn":"Вход с имейл"
-      }
-   }
-}
-```
+#### Accessing translations without BuildContext
 
-One thing to note is that the keys in the translations follow a naming scheme which consists of three parts: the feature name, separator and the translation key. The feature name by default represents the feature under which the translations are categorized followed by two underscores. It is optional and if omitted, the key overrides are placed within the main translations. The separator is a character used to separate the feature name and the translation key. The translation key is the key within the specified feature used in the app.
+When you need to access translations outside of a widget context (e.g., in services, repositories, or error models), you can use `S.current.someKey` directly. The `S` class is the generated localization class from `intl_utils` and is available in `lib/l10n/generated/l10n.dart`. The `current` static getter provides access to the current locale's translations.
 
 Example:
+```dart
+throw GenericErrorModel(S.current.wrongEmailOrPassword);
 ```
-Translations feature: feature_notifications
-Feature name: notifications__
-Separator: _
-Translation key: ok
-Full translation key (feature name+separator+translation key): notifications___ok
-```
+
+**Note**: The pattern `context.l10n.featureName.someTranslationKey` is not available. All translations are accessed directly from the root level, regardless of which feature ARB file they were defined in.
 
 ## Firebase Analytics
 
@@ -466,7 +452,6 @@ As a good use case, you can wrap your page widget with this widget so you are ab
 
 ```dart
   AppDevMenuGestureDetector(
-    navigatorKey: navKey!,
     child: materialApp,
     onDevMenuPresented: () {
       showAppDevMenuBottomSheet(
@@ -476,8 +461,8 @@ As a good use case, you can wrap your page widget with this widget so you are ab
   );
 ```
 
-By default after you trigger  `AppDevMenuGestureDetector` you only need to add your proxy ip and restart app so you are all set to use Charles.
-Alice is working right out of the box.
+By default after you trigger `AppDevMenuGestureDetector` you only need to add your proxy IP and restart the app so you are all set to use Charles.
+HTTP traffic is logged via [Talker][talker_pkg_lnk] (Dio); open **Open HTTP logs** from the dev menu to inspect requests in the Talker screen.
 
 `Note:` To disable dev menu you only need to edit run configuration (Development or SIT) and remove `--dart-define="ENABLE_DEV_MENU=true"` from additional run arguments.{{/enable_dev_menu}}
 {{#enable_patrol}}
@@ -614,4 +599,5 @@ For details on the API contracts used in the Forgotten password feature, please 
 [rx_bloc_cli_mfa_lnk]: docs/mfa.md
 [feature_creation]: docs/feature_creation.md
 [feature_onboarding_api]: docs/onboarding_api_contracts.md
-[feature_forgotten_password_api]: docs/forgotten_password_api_contracts.md
+[feature_forgotten_password_api]: docs/forgotten_password_api_contracts.md {{#enable_dev_menu}}
+[talker_pkg_lnk]: https://pub.dev/packages/talker {{/enable_dev_menu}}

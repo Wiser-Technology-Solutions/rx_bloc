@@ -44,8 +44,8 @@ class RxLoadingBuilder<B extends RxBlocTypeBase> extends StatelessWidget {
     required this.state,
     required this.builder,
     this.bloc,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   /// The bloc state the widget is listening to
   final Stream<LoadingWithTag> Function(B) state;

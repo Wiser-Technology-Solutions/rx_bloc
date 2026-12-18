@@ -8,14 +8,13 @@ class _StateGetterMethod implements _BuilderContract {
 
   @override
   Method build() => Method(
-        (b) => b
-          ..docs.addAll(['']) // A new line
-          ..type = MethodType.getter
-          ..annotations.add(refer('override'))
-          //ignore: deprecated_member_use
-          ..returns = refer(field.type.getDisplayString(withNullability: true))
-          ..name = field.name
-          ..lambda = true
-          ..body = refer(field.stateFieldName).code,
-      );
+    (b) => b
+      ..docs.addAll(['']) // A new line
+      ..type = MethodType.getter
+      ..annotations.add(refer('override'))
+      ..returns = refer(field.type.getDisplayString())
+      ..name = field.name
+      ..lambda = true
+      ..body = refer(field.stateFieldName).code,
+  );
 }

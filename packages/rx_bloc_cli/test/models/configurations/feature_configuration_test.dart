@@ -19,9 +19,9 @@ void main() {
         cicdGithubEnabled: false,
         cicdCodemagicEnabled: false,
         profileEnabled: false,
-        remoteTranslationsEnabled: false,
         onboardingEnabled: false,
         forgottenPassword: false,
+        inAppNotificationsEnabled: false,
       );
       expect(sut.usesFirebase, isTrue);
 
@@ -36,9 +36,9 @@ void main() {
         cicdGithubEnabled: false,
         cicdCodemagicEnabled: false,
         profileEnabled: false,
-        remoteTranslationsEnabled: false,
         onboardingEnabled: false,
         forgottenPassword: false,
+        inAppNotificationsEnabled: false,
       );
       expect(sut.usesFirebase, isTrue);
 
@@ -53,9 +53,9 @@ void main() {
         cicdGithubEnabled: false,
         cicdCodemagicEnabled: false,
         profileEnabled: false,
-        remoteTranslationsEnabled: false,
         onboardingEnabled: false,
         forgottenPassword: false,
+        inAppNotificationsEnabled: false,
       );
       expect(sut.usesFirebase, isTrue);
 
@@ -70,9 +70,9 @@ void main() {
         cicdGithubEnabled: false,
         cicdCodemagicEnabled: false,
         profileEnabled: false,
-        remoteTranslationsEnabled: false,
         onboardingEnabled: false,
         forgottenPassword: false,
+        inAppNotificationsEnabled: false,
       );
       expect(sut.usesFirebase, isFalse);
     });

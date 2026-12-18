@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "email": "Email",
+  "password": "Password",
+  "phoneNumber": "Phone number",
+  "countryCode": "Country code"
+}

@@ -1,12 +1,12 @@
 import 'package:mason/mason.dart';
 import 'package:rx_bloc_cli/src/templates/feature_cicd_fastlane_bundle.dart';
+import 'package:rx_bloc_cli/src/templates/feature_in_app_notifications_bundle.dart';
 import 'package:rx_bloc_cli/src/templates/feature_onboarding_bundle.dart';
 import 'package:rx_bloc_cli/src/templates/feature_password_reset_bundle.dart';
 import 'package:rx_bloc_cli/src/templates/feature_profile_bundle.dart';
 import 'package:rx_bloc_cli/src/templates/feature_qr_scanner_bundle.dart';
 import 'package:rx_bloc_cli/src/templates/feature_showcase_bundle.dart';
 import 'package:rx_bloc_cli/src/templates/lib_pin_code_bundle.dart';
-import 'package:rx_bloc_cli/src/templates/lib_translations_bundle.dart';
 
 import '../templates/feature_counter_bundle.dart';
 import '../templates/feature_deeplink_bundle.dart';
@@ -42,7 +42,6 @@ class BundleGenerator {
   final _featureLoginBundle = featureLoginBundle;
   final _libSocialLoginsBundle = libSocialLoginsBundle;
   final _libChangeLanguageBundle = libChangeLanguageBundle;
-  final _libTranslationsBundle = libTranslationsBundle;
   final _libDevMenuBundle = libDevMenuBundle;
   final _patrolIntegrationTestsBundle = patrolIntegrationTestsBundle;
   final _libRealtimeCommunicationBundle = libRealtimeCommunicationBundle;
@@ -55,6 +54,7 @@ class BundleGenerator {
   final _featureShowcase = featureShowcaseBundle;
   final _featureOnboarding = featureOnboardingBundle;
   final _featureForgottenPassword = featurePasswordResetBundle;
+  final _featureInAppNotifications = featureInAppNotificationsBundle;
 
   /// Generates a bundles based on the specified arguments
   MasonBundle generate(GeneratorArguments arguments) {
@@ -103,11 +103,6 @@ class BundleGenerator {
     // Add Change Language brick _bundle when needed
     if (arguments.changeLanguageEnabled) {
       _bundle.files.addAll(_libChangeLanguageBundle.files);
-    }
-
-    // Add Remote translation brick _bundle when needed
-    if (arguments.remoteTranslationsEnabled) {
-      _bundle.files.addAll(_libTranslationsBundle.files);
     }
 
     // Add Patrol tests brick to _bundle when needed
@@ -161,6 +156,11 @@ class BundleGenerator {
     // Add password reset feature to _bundle when needed
     if (arguments.forgottenPassword) {
       _bundle.files.addAll(_featureForgottenPassword.files);
+    }
+
+    // Add in-app notifications feature to _bundle when needed
+    if (arguments.inAppNotificationsEnabled) {
+      _bundle.files.addAll(_featureInAppNotifications.files);
     }
 
     return _bundle;

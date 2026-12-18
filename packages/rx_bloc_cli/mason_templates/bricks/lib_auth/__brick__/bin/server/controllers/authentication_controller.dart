@@ -1,6 +1,6 @@
 {{> licence.dart }}
 
-{{#enable_feature_onboarding}}import 'package:crypto/crypto.dart';{{/enable_feature_onboarding}}
+import 'package:crypto/crypto.dart';
 import 'package:shelf/shelf.dart';
 import 'package:{{project_name}}/base/models/user_with_auth_token_model.dart';
 
@@ -99,11 +99,14 @@ class AuthenticationController extends ApiController {
     }
 
     {{/enable_feature_onboarding}}
-    
-    final token = _authenticationService.issueNewToken(null);
 
     final user =
         _usersService.createRandomUser(params['username'], params['password']);
+    _usersService.setPasswordForUser(
+      params['username']!,
+      sha256.convert(params['password']!.codeUnits).toString(),
+    );
+    final token = _authenticationService.issueNewToken(null, userId: user.id);
     return responseBuilder.buildOK(
       data: UserWithAuthTokenModel(
         user: user,
@@ -111,6 +114,7 @@ class AuthenticationController extends ApiController {
       ).toJson(),
     );
   }
+
 {{#enable_social_logins}}
   Future<Response> _authenticateWithAppleHandler(Request request) async {
     final params = await request.bodyFromFormData();

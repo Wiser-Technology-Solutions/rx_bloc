@@ -42,15 +42,6 @@ enum CreateCommandArguments {
     help: 'Enables change language',
   ),
 
-  /// Remote translations
-  remoteTranslations(
-    name: 'enable-remote-translations',
-    type: CreateCommandArgumentType.boolean,
-    defaultsTo: true,
-    prompt: 'Enable remote translations:',
-    help: 'Enables remote translations',
-  ),
-
   /// Counter showcase
   counter(
     name: 'enable-feature-counter',
@@ -198,6 +189,15 @@ enum CreateCommandArguments {
     defaultsTo: true,
     prompt: 'Enabled Profile feature:',
     help: 'Enables Profile feature capability for the project',
+  ),
+
+  /// In-app notifications
+  inAppNotifications(
+    name: 'enable-in-app-notifications',
+    type: CreateCommandArgumentType.boolean,
+    defaultsTo: false,
+    prompt: 'Enable In-app notifications:',
+    help: 'Enables In-app notifications for the project',
   ),
 
   /// Interactive input

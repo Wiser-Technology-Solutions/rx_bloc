@@ -8,20 +8,17 @@ class _StateField implements _BuilderContract {
 
   @override
   Field build() => Field(
-        (b) => b
-          ..docs.addAll(<String>[
-            if (field.name.length <= 15)
-              '/// The state of [${field.name}] implemented in [${field.stateMethodName}]',
-            if (field.name.length > 15) ...<String>[
-              '/// The state of [${field.name}] implemented in ',
-              '/// [${field.stateMethodName}]'
-            ]
-          ])
-          ..type = refer(
-            //ignore: deprecated_member_use
-            'late final ${field.type.getDisplayString(withNullability: true)}',
-          )
-          ..assignment = refer(field.stateMethodName).newInstance([]).code
-          ..name = field.stateFieldName,
-      );
+    (b) => b
+      ..docs.addAll(<String>[
+        if ((field.name?.length ?? 0) <= 15)
+          '/// The state of [${field.name}] implemented in [${field.stateMethodName}]',
+        if ((field.name?.length ?? 0) > 15) ...<String>[
+          '/// The state of [${field.name}] implemented in ',
+          '/// [${field.stateMethodName}]',
+        ],
+      ])
+      ..type = refer('late final ${field.type.getDisplayString()}')
+      ..assignment = refer(field.stateMethodName).newInstance([]).code
+      ..name = field.stateFieldName,
+  );
 }

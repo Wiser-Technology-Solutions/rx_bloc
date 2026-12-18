@@ -3,7 +3,6 @@ class FeatureConfiguration {
   /// Feature Configuration constructor
   FeatureConfiguration({
     required this.changeLanguageEnabled,
-    required this.remoteTranslationsEnabled,
     required this.analyticsEnabled,
     required this.pushNotificationsEnabled,
     required this.realtimeCommunicationEnabled,
@@ -15,6 +14,7 @@ class FeatureConfiguration {
     required this.profileEnabled,
     required this.onboardingEnabled,
     required this.forgottenPassword,
+    required this.inAppNotificationsEnabled,
   });
 
   /// Analytics
@@ -28,9 +28,6 @@ class FeatureConfiguration {
 
   /// Change language
   final bool changeLanguageEnabled;
-
-  /// Remote translations
-  final bool remoteTranslationsEnabled;
 
   /// Dev menu
   final bool devMenuEnabled;
@@ -58,4 +55,7 @@ class FeatureConfiguration {
 
   /// Forgotten password feature
   final bool forgottenPassword;
+
+  /// In-app notifications
+  final bool inAppNotificationsEnabled;
 }

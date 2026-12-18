@@ -1,9 +1,9 @@
 name: rx_bloc_cli
 description: "rx_bloc_cli that enables quick project setup including: flavors, localization [intl], state management [rx_bloc], routing [go_router], design system, analytics [firebase], tests"
-version: 5.5.3
-repository: https://github.com/Prime-Holding/rx_bloc/tree/master/packages/rx_bloc_cli
-issue_tracker: https://github.com/Prime-Holding/rx_bloc/issues
-homepage: https://www.primeholding.com
+version: 6.1.4
+repository: https://github.com/Wiser-Technology-Solutions/rx_bloc/tree/master/packages/rx_bloc_cli
+issue_tracker: https://github.com/Wiser-Technology-Solutions/rx_bloc/issues
+homepage: https://wisertech.com
 topics: [cli, template, codegen, testing, boilerplate]
 
 environment:
@@ -12,7 +12,7 @@ environment:
 dependencies:
   args: ^2.6.0
   collection: ^1.19.1
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
   mason: ^0.1.0-dev.52
   path: ^1.8.3
   xml: ^6.5.0

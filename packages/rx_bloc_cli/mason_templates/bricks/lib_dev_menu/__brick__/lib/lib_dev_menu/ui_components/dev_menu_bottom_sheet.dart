@@ -1,9 +1,9 @@
 {{> licence.dart }}
 
-import 'package:alice/alice.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
 import 'package:provider/provider.dart';
+import 'package:talker_flutter/talker_flutter.dart';
 import 'package:widget_toolkit/ui_components.dart';
 
 import '../../app_extensions.dart';
@@ -55,16 +55,16 @@ class _DevMenuState extends State<_DevMenuWidget> {
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(context.l10n.libDevMenu.token),
+                          Text(context.l10n.token),
                           SelectableText(snapshot.data!),
                           SizedBox(height: context.designSystem.spacing.m),
                         ],
                       )
                     : const SizedBox(),
               ),
-              Text(context.l10n.libDevMenu.enterIPAddress),
+              Text(context.l10n.enterIPAddress),
               SizedBox(height: context.designSystem.spacing.m),
-              Text(context.l10n.libDevMenu.restartApp),
+              Text(context.l10n.restartApp),
               SizedBox(height: context.designSystem.spacing.m),
               RxBlocBuilder<DevMenuBlocType, String?>(
                 state: (bloc) => bloc.states.getProxy,
@@ -95,7 +95,7 @@ class _DevMenuState extends State<_DevMenuWidget> {
                           padding: EdgeInsets.symmetric(
                               vertical: context.designSystem.spacing.m),
                           child: Text(
-                            context.l10n.libDevMenu.save,
+                            context.l10n.save,
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -107,14 +107,23 @@ class _DevMenuState extends State<_DevMenuWidget> {
                   ),
                   Expanded(
                     child: FilledButton(
-                      onPressed: () async {
-                        context.read<Alice>().showInspector();
+                      onPressed: () {
+                        final talker = context.read<Talker>();
+                        final title = context.l10n.openHttpLogs;
+                        Navigator.of(context, rootNavigator: true).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => TalkerScreen(
+                              talker: talker,
+                              appBarTitle: title,
+                            ),
+                          ),
+                        );
                       },
                       child: Padding(
                         padding: EdgeInsets.symmetric(
                             vertical: context.designSystem.spacing.m),
                         child: Text(
-                          context.l10n.libDevMenu.runInterceptor,
+                          context.l10n.openHttpLogs,
                           textAlign: TextAlign.center,
                         ),
                       ),

@@ -1,0 +1,15 @@
+{
+  "@@locale": "bg",
+  "profilePageNotificationsButton": "Примерно известие",
+  "profilePageChangeLanguageButton": "Смени език",
+  "profilePageEnableNotificationText": "Aктивиране на известяване",
+  "enableNotificationSuccessMessage": "Известията са активирани успешно",
+  "notificationsDisabledMessage": "Изглежда, че сте отказали известия на това устройство. За да можем да показваме известия, те трябва да бъдат активирани ръчно от настройките на устройството.",
+  "notificationsTurnedOn": "Нотификациите ви са успешно Включени!",
+  "notificationsTurnedOff": "Нотификациите ви са успешно изключени!",
+  "notificationsSubtitleActivete" : "Докоснете, за да активирате",
+  "notificationsSubtitleDeactivete" : "Докоснете, за да деактивирате"{{#enable_in_app_notifications}},
+  "inAppNotificationsEmptyStateTitle": "Към момента нямате известия",
+  "inAppNotificationDetailsCta": "Виж повече информация",
+  "inAppNotificationsUnread": "Непрочетени"{{/enable_in_app_notifications}}
+}

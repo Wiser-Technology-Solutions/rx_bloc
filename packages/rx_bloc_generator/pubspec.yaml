@@ -1,28 +1,28 @@
 name: rx_bloc_generator
 description: Code generator for rx_bloc that makes your BloC zero-boilerplate.
-version: 8.0.1
-repository: https://github.com/Prime-Holding/rx_bloc/tree/master/packages/rx_bloc_generator
-issue_tracker: https://github.com/Prime-Holding/rx_bloc/issues
-homepage: https://www.primeholding.com/
+version: 9.0.1
+repository: https://github.com/Wiser-Technology-Solutions/rx_bloc/tree/master/packages/rx_bloc_generator
+issue_tracker: https://github.com/Wiser-Technology-Solutions/rx_bloc/issues
+homepage: https://wisertech.com
 topics: [codegen, build-runner]
 
 environment:
-  sdk: ">=3.0.5 <4.0.0"
+  sdk: ">=3.8.0 <4.0.0"
 
 dependencies:
-  analyzer: ">=6.0.0 <8.0.0"
-  build: ^2.4.0
+  analyzer: ">=8.0.0 <15.0.0"
+  build: ">=3.0.0 <6.0.0"
   code_builder: ^4.10.0
   collection: ^1.17.1
   dart_style: ">=2.3.7 <4.0.0"
   logging: ^1.2.0
   rx_bloc: ^6.0.0
-  source_gen: ">=1.3.2 <3.0.0"
+  source_gen: ">=3.1.0 <5.0.0"
 
 dev_dependencies:
   build_runner: ^2.4.11
   clean_coverage: ^0.0.3
   coverage: ^1.7.2
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
   source_gen_test: ^1.1.1
   test: ^1.25.8

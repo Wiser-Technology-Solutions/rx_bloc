@@ -39,7 +39,7 @@ class PasswordResetPage extends StatelessWidget {
                           children: [
                             RxBlocListener<PasswordResetBlocType, bool>(
                               state: (bloc) => bloc.states.isTokenResent,
-                              listener: (_, __) =>
+                              listener: (_, _) =>
                                   _showTokenResentSheet(context),
                             ),
                             AppErrorModalWidget<PasswordResetBlocType>(
@@ -50,7 +50,7 @@ class PasswordResetPage extends StatelessWidget {
                                       .events
                                       .sendNewLink(),
                               retryButtonText:
-                                  context.l10n.featurePasswordReset.sendNewLink,
+                                  context.l10n.sendNewLink,
                             ),
                             SizedBox(height: context.designSystem.spacing.xxl),
                             Icon(
@@ -59,13 +59,13 @@ class PasswordResetPage extends StatelessWidget {
                             ),
                             SizedBox(height: context.designSystem.spacing.s),
                             Text(
-                              context.l10n.featurePasswordReset.passwordReset,
-                              style: context.designSystem.typography.h1Med32,
+                              context.l10n.passwordReset,
+                              style: context.designSystem.typography.textTheme.displayMedium,
                             ),
                             SizedBox(height: context.designSystem.spacing.xs),
                             Text(
-                              context.l10n.featurePasswordReset.resetPageHeader,
-                              style: context.designSystem.typography.h2Reg16,
+                              context.l10n.resetPageHeader,
+                              style: context.designSystem.typography.textTheme.bodyLarge,
                               textAlign: TextAlign.center,
                             ),
                             SizedBox(height: context.designSystem.spacing.l),
@@ -110,7 +110,7 @@ class PasswordResetPage extends StatelessWidget {
       showBlurredBottomSheet(
         context: context,
         builder: (BuildContext context) => MessagePanelWidget(
-          message: context.l10n.featurePasswordReset.tokenResent,
+          message: context.l10n.tokenResent,
           messageState: MessagePanelState.informative,
         ),
       );
@@ -129,9 +129,9 @@ class PasswordResetPage extends StatelessWidget {
               ? fieldState.decoration.labelStyle
               : fieldState.decoration.labelStyle
                   ?.copyWith(color: DefaultTextStyle.of(context).style.color),
-          labelText: context.l10n.field.password,
-          hintText: context.l10n.featureLogin.passwordHint,
-          hintStyle: context.designSystem.typography.h2Reg16,
+          labelText: context.l10n.password,
+          hintText: context.l10n.passwordHint,
+          hintStyle: context.designSystem.typography.textTheme.bodyLarge,
         ),
       );
 
@@ -145,6 +145,6 @@ class PasswordResetPage extends StatelessWidget {
             ? ButtonStateModel.loading
             : ButtonStateModel.enabled,
         onPressed: bloc.events.resetPassword,
-        text: context.l10n.featurePasswordReset.reset,
+        text: context.l10n.reset,
       );
 }

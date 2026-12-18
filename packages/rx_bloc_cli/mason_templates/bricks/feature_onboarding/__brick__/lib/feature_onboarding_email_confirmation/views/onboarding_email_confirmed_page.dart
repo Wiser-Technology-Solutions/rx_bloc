@@ -36,7 +36,7 @@ class OnboardingEmailConfirmedPage extends StatelessWidget {
                   children: [
                     AppErrorModalWidget<OnboardingEmailConfirmedBlocType>(
                       errorState: (bloc) => bloc.states.errors,
-                      onRetry: (_, __) => bloc.events.verifyEmail(),
+                      onRetry: (_, _) => bloc.events.verifyEmail(),
                       onCancel: () => bloc.events.goToInitialPage(),
                     ),
                     Expanded(
@@ -50,9 +50,8 @@ class OnboardingEmailConfirmedPage extends StatelessWidget {
                             ShimmerText(
                               loading.isLoading
                                   ? null
-                                  : context.l10n.featureOnboarding
-                                      .titleEmailConfirmed,
-                              style: context.designSystem.typography.h1Med32,
+                                  : context.l10n.titleEmailConfirmed,
+                              style: context.designSystem.typography.textTheme.displayMedium,
                               textAlign: TextAlign.center,
                               alignment: Alignment.center,
                             ),
@@ -60,11 +59,10 @@ class OnboardingEmailConfirmedPage extends StatelessWidget {
                             ShimmerText(
                               loading.isLoading
                                   ? null
-                                  : context.l10n.featureOnboarding
-                                      .titleEmailConfirmedDescription,
+                                  : context.l10n.titleEmailConfirmedDescription,
                               textAlign: TextAlign.center,
                               alignment: Alignment.center,
-                              style: context.designSystem.typography.h2Reg16,
+                              style: context.designSystem.typography.textTheme.bodyLarge,
                             ),
                           ],
                         ),
@@ -107,7 +105,7 @@ class _Icon extends StatelessWidget {
             ? Container(
                 decoration: BoxDecoration(
                     color: context
-                        .designSystem.colors.progressIndicatorBackgroundColor,
+                        .designSystem.colors.colorScheme.onPrimaryContainer,
                     borderRadius: BorderRadius.all(
                         Radius.circular(context.designSystem.spacing.s))),
                 width: context.designSystem.spacing.xxxl,
