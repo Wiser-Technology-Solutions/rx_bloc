@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:rx_bloc/rx_bloc.dart';
 
 /// AsyncSnapshot extensions used by the RxBloc widgets

@@ -1,9 +1,9 @@
 name: rx_bloc_test
 description: A Flutter package with the goal to enable testing rxBlocs from the FlutterRxBloc package with ease.
 version: 5.0.0
-repository: https://github.com/Prime-Holding/rx_bloc/tree/master/packages/rx_bloc_test
-issue_tracker: https://github.com/Prime-Holding/rx_bloc/issues
-homepage: https://primeholding.com
+repository: https://github.com/Wiser-Technology-Solutions/rx_bloc/tree/master/packages/rx_bloc_test
+issue_tracker: https://github.com/Wiser-Technology-Solutions/rx_bloc/issues
+homepage: https://wisertech.com
 topics: [bloc, state-management, testing, rxdart]
 
 environment:

@@ -91,28 +91,17 @@ class RxBlocListener<B extends RxBlocTypeBase, S>
     extends RxBlocListenerBase<B, S> {
   /// {@macro RxBlocListener}
   const RxBlocListener({
-    required RxBlocWidgetListener<S> listener,
-    required Stream<S> Function(B) state,
-    Key? key,
-    B? bloc,
-    RxBlocListenerCondition<S>? condition,
-    Function(BuildContext, S?)? onWaiting,
-    void Function(BuildContext, Object, StackTrace)? onError,
-    Function(BuildContext)? onComplete,
-    S? initialValue,
-    Widget child = const SizedBox(),
-  }) : super(
-          key: key,
-          child: child,
-          listener: listener,
-          bloc: bloc,
-          condition: condition,
-          state: state,
-          initialValue: initialValue,
-          onWaiting: onWaiting,
-          onError: onError,
-          onComplete: onComplete,
-        );
+    required super.listener,
+    required super.state,
+    super.key,
+    super.bloc,
+    super.condition,
+    super.onWaiting,
+    super.onError,
+    super.onComplete,
+    super.initialValue,
+    Widget super.child = const SizedBox(),
+  });
 }
 
 /// {@template RxBlocListenerBase}
@@ -128,7 +117,7 @@ abstract class RxBlocListenerBase<B extends RxBlocTypeBase, S>
   const RxBlocListenerBase({
     required this.listener,
     required this.state,
-    Key? key,
+    super.key,
     this.bloc,
     this.child,
     this.condition,
@@ -136,7 +125,7 @@ abstract class RxBlocListenerBase<B extends RxBlocTypeBase, S>
     this.onError,
     this.onComplete,
     this.onWaiting,
-  }) : super(key: key, child: child);
+  }) : super(child: child);
 
   /// The widget which will be rendered as a descendant
   /// of the [RxBlocListenerBase].
@@ -233,20 +222,29 @@ class _RxBlocListenerBaseState<B extends RxBlocTypeBase, S>
   void _subscribe() {
     if (_bloc == null || _subscription != null) return;
 
-    _subscription = widget.state(_bloc!).listen(
-      (S state) {
-        if (widget.condition == null
-            ? true
-            : widget.condition!.call(_previousState, state)) {
-          widget.listener(context, state);
-        }
+    _subscription = widget
+        .state(_bloc!)
+        .listen(
+          (S state) {
+            if (!mounted) return;
 
-        _previousState = state;
-      },
-      onError: (Object err, StackTrace st) =>
-          widget.onError?.call(context, err, st),
-      onDone: () => widget.onComplete?.call(context),
-    );
+            if (widget.condition == null
+                ? true
+                : widget.condition!.call(_previousState, state)) {
+              widget.listener(context, state);
+            }
+
+            _previousState = state;
+          },
+          onError: (Object err, StackTrace st) {
+            if (!mounted) return;
+            widget.onError?.call(context, err, st);
+          },
+          onDone: () {
+            if (!mounted) return;
+            widget.onComplete?.call(context);
+          },
+        );
   }
 
   void _unsubscribe() {

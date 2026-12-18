@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 
 /// [RxUnfocuser] handles dismiss keyboard on tap
 ///
@@ -31,7 +31,7 @@ import 'package:flutter/rendering.dart';
 ///  * [RenderParagraph] - A render object that displays a paragraph of text.
 class RxUnfocuser extends StatefulWidget {
   ///Default constructor
-  const RxUnfocuser({Key? key, this.child}) : super(key: key);
+  const RxUnfocuser({super.key, this.child});
 
   /// The widget below this widget in the tree.
   ///
@@ -39,7 +39,7 @@ class RxUnfocuser extends StatefulWidget {
   final Widget? child;
 
   @override
-  _RxUnfocuserState createState() => _RxUnfocuserState();
+  State<RxUnfocuser> createState() => _RxUnfocuserState();
 }
 
 class _RxUnfocuserState extends State<RxUnfocuser> {
@@ -47,44 +47,48 @@ class _RxUnfocuserState extends State<RxUnfocuser> {
 
   @override
   Widget build(BuildContext context) => Listener(
-        onPointerUp: (e) {
-          final rb = context.findRenderObject() as RenderBox;
-          final result = BoxHitTestResult();
-          rb.hitTest(result, position: e.position);
+    onPointerUp: (e) {
+      final rb = context.findRenderObject() as RenderBox;
+      final result = BoxHitTestResult();
+      rb.hitTest(result, position: e.position);
 
-          if (result.path.any((entry) =>
-              entry.target.runtimeType == RxIgnoreUnfocuserRenderBox)) {
-            return;
-          }
-          final isEditable = result.path.any((entry) =>
+      if (result.path.any(
+        (entry) => entry.target.runtimeType == RxIgnoreUnfocuserRenderBox,
+      )) {
+        return;
+      }
+      final isEditable = result.path.any(
+        (entry) =>
+            entry.target.runtimeType == RenderEditable ||
+            entry.target.runtimeType == RenderParagraph ||
+            entry.target.runtimeType == RxForceUnfocuserRenderBox,
+      );
+
+      final currentFocus = FocusScope.of(context);
+      if (!isEditable) {
+        if (!currentFocus.hasPrimaryFocus) {
+          currentFocus.unfocus();
+          _lastRenderBox = null;
+        }
+      } else {
+        for (final entry in result.path) {
+          final isEditable =
               entry.target.runtimeType == RenderEditable ||
               entry.target.runtimeType == RenderParagraph ||
-              entry.target.runtimeType == RxForceUnfocuserRenderBox);
+              entry.target.runtimeType == RxForceUnfocuserRenderBox;
 
-          final currentFocus = FocusScope.of(context);
-          if (!isEditable) {
-            if (!currentFocus.hasPrimaryFocus) {
-              currentFocus.unfocus();
-              _lastRenderBox = null;
-            }
-          } else {
-            for (final entry in result.path) {
-              final isEditable = entry.target.runtimeType == RenderEditable ||
-                  entry.target.runtimeType == RenderParagraph ||
-                  entry.target.runtimeType == RxForceUnfocuserRenderBox;
-
-              if (isEditable) {
-                final renderBox = (entry.target as RenderBox);
-                if (_lastRenderBox != renderBox) {
-                  _lastRenderBox = renderBox;
-                  setState(() {});
-                }
-              }
+          if (isEditable) {
+            final renderBox = (entry.target as RenderBox);
+            if (_lastRenderBox != renderBox) {
+              _lastRenderBox = renderBox;
+              setState(() {});
             }
           }
-        },
-        child: widget.child,
-      );
+        }
+      }
+    },
+    child: widget.child,
+  );
 }
 
 //TODO fix RxIgnoreUnfocuser
@@ -104,10 +108,7 @@ class _RxUnfocuserState extends State<RxUnfocuser> {
 ///  * [RxForceUnfocuser] - used to force keyboard dismiss within an area
 class RxIgnoreUnfocuser extends SingleChildRenderObjectWidget {
   ///Default Constructor
-  const RxIgnoreUnfocuser({
-    required Widget child,
-    Key? key,
-  }) : super(child: child, key: key);
+  const RxIgnoreUnfocuser({required Widget super.child, super.key});
 
   @override
   RxIgnoreUnfocuserRenderBox createRenderObject(BuildContext context) =>
@@ -132,10 +133,7 @@ class RxIgnoreUnfocuser extends SingleChildRenderObjectWidget {
 ///  * [RxUnfocuser] - used to force keyboard dismiss within an area.
 class RxForceUnfocuser extends SingleChildRenderObjectWidget {
   ///Default Constructor
-  const RxForceUnfocuser({
-    required Widget child,
-    Key? key,
-  }) : super(child: child, key: key);
+  const RxForceUnfocuser({required Widget super.child, super.key});
 
   @override
   RxForceUnfocuserRenderBox createRenderObject(BuildContext context) =>
