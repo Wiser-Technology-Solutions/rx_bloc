@@ -3,12 +3,14 @@ description: A sample RX bloc application
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.0.5 <4.0.0"
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_rx_bloc: any
+  material_ui: ^1.0.0
   rx_bloc: any
   rxdart: ^0.28.0
 
