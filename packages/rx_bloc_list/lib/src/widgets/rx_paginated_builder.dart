@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rx_bloc/rx_bloc.dart';
 
 import '../extensions/paginated_list_extensions.dart';
@@ -86,7 +86,7 @@ import '../models/paginated_list.dart';
 /// Sometimes, you may want to have a working pagination and pull-to-refresh
 /// without spending too much time on it. Using the
 /// *RxPaginatedBuilder.withRefreshIndicator* gives you access to a
-/// [Refresh Indicator](https://api.flutter.dev/flutter/material/RefreshIndicator-class.html "Refresh Indicator")
+/// [Refresh Indicator](https://pub.dev/documentation/material_ui/latest/material_ui/RefreshIndicator-class.html "Refresh Indicator")
 /// straight out of the box.
 ///
 /// Along with the required parameters of the default implementation,
@@ -157,22 +157,19 @@ class RxPaginatedBuilder<B extends RxBlocTypeBase, T> extends StatefulWidget {
     B? bloc,
     double scrollThreshold = 100,
     bool enableOnBottomScrolledCallback = true,
-  }) =>
-      RxPaginatedBuilder(
-        bloc: bloc,
-        state: state,
-        buildSuccess: buildSuccess,
-        buildLoading: buildLoading,
-        buildError: buildError,
-        onBottomScrolled: onBottomScrolled,
-        onScrolled: onScrolled,
-        scrollThreshold: scrollThreshold,
-        enableOnBottomScrolledCallback: enableOnBottomScrolledCallback,
-        wrapperBuilder: (_, b, c) => RefreshIndicator(
-          child: c,
-          onRefresh: () async => await onRefresh(b),
-        ),
-      );
+  }) => RxPaginatedBuilder(
+    bloc: bloc,
+    state: state,
+    buildSuccess: buildSuccess,
+    buildLoading: buildLoading,
+    buildError: buildError,
+    onBottomScrolled: onBottomScrolled,
+    onScrolled: onScrolled,
+    scrollThreshold: scrollThreshold,
+    enableOnBottomScrolledCallback: enableOnBottomScrolledCallback,
+    wrapperBuilder: (_, b, c) =>
+        RefreshIndicator(child: c, onRefresh: () async => await onRefresh(b)),
+  );
 
   /// Callback which is invoked when the [state] stream produces [PaginatedList]
   /// with non empty [PaginatedList.list] or all further data loads, such as
@@ -243,10 +240,10 @@ class RxPaginatedBuilderState<B extends RxBlocTypeBase, T>
       state: widget.state,
       builder: (context, snapshot, bloc) =>
           NotificationListener<ScrollNotification>(
-        onNotification: (ScrollNotification scrollInfo) =>
-            _onScrollNotification(scrollInfo, bloc, snapshot),
-        child: _buildChildWithWrapper(context, snapshot, bloc),
-      ),
+            onNotification: (ScrollNotification scrollInfo) =>
+                _onScrollNotification(scrollInfo, bloc, snapshot),
+            child: _buildChildWithWrapper(context, snapshot, bloc),
+          ),
     );
   }
 

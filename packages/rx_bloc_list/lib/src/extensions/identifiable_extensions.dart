@@ -4,8 +4,8 @@ import '../../models.dart';
 
 /// The returned [ManageOperation] determines whether the [updatedIdentifiable]
 /// will be merged, removed or ignored from the list.
-typedef OperationCallback<E extends Identifiable> = Future<ManageOperation>
-    Function(E updatedIdentifiable, List<E> list);
+typedef OperationCallback<E extends Identifiable> =
+    Future<ManageOperation> Function(E updatedIdentifiable, List<E> list);
 
 extension ListIdentifiableUtils<T extends Identifiable> on List<T> {
   /// Whether the collection contains an element equal to [identifiable].
@@ -22,10 +22,7 @@ extension ListIdentifiableUtils<T extends Identifiable> on List<T> {
   /// list, the returned result will include the entities from the provided [T]
   /// 2. [addIfNotExist] In case that any of the provided [T] is not part of the
   /// current list it will be added at the end of the list.
-  List<T> mergeWith(
-    List<T> list, {
-    bool addIfNotExist = true,
-  }) {
+  List<T> mergeWith(List<T> list, {bool addIfNotExist = true}) {
     var copiedList = [...this];
 
     for (var item in list) {
@@ -38,12 +35,10 @@ extension ListIdentifiableUtils<T extends Identifiable> on List<T> {
     return copiedList;
   }
 
-  List<T> _mergeWithEntity(
-    T entity, {
-    required addIfNotExist,
-  }) {
-    final index =
-        indexWhere((element) => element.isEqualToIdentifiable(entity));
+  List<T> _mergeWithEntity(T entity, {required addIfNotExist}) {
+    final index = indexWhere(
+      (element) => element.isEqualToIdentifiable(entity),
+    );
 
     if (index != -1) {
       this[index] = entity;
@@ -86,29 +81,28 @@ extension ModelManageEvents<E extends Identifiable> on Stream<E> {
   Stream<ManagedList<E>> withLatestFromIdentifiableList(
     Stream<List<E>> list, {
     required OperationCallback<E> operationCallback,
-  }) =>
-      _withLatestFromList(list).asyncMap((tuple) async {
-        switch (await operationCallback(tuple.item, tuple.list)) {
-          case ManageOperation.merge:
-            return ManagedList(
-              tuple.list._mergeWithList([tuple.item]),
-              operation: ManageOperation.merge,
-              identifiable: tuple.item,
-            );
-          case ManageOperation.remove:
-            return ManagedList(
-              tuple.list._removeFromList(tuple.item),
-              operation: ManageOperation.remove,
-              identifiable: tuple.item,
-            );
-          case ManageOperation.ignore:
-            return ManagedList(
-              tuple.list,
-              operation: ManageOperation.ignore,
-              identifiable: tuple.item,
-            );
-        }
-      });
+  }) => _withLatestFromList(list).asyncMap((tuple) async {
+    switch (await operationCallback(tuple.item, tuple.list)) {
+      case ManageOperation.merge:
+        return ManagedList(
+          tuple.list._mergeWithList([tuple.item]),
+          operation: ManageOperation.merge,
+          identifiable: tuple.item,
+        );
+      case ManageOperation.remove:
+        return ManagedList(
+          tuple.list._removeFromList(tuple.item),
+          operation: ManageOperation.remove,
+          identifiable: tuple.item,
+        );
+      case ManageOperation.ignore:
+        return ManagedList(
+          tuple.list,
+          operation: ManageOperation.ignore,
+          identifiable: tuple.item,
+        );
+    }
+  });
 
   Stream<({E item, List<E> list})> _withLatestFromList(Stream<List<E>> list) =>
       withLatestFrom<List<E>, ({E item, List<E> list})>(
@@ -128,9 +122,7 @@ extension _ListX<E extends Identifiable> on List<E> {
     if (this is PaginatedList<E>) {
       final paginatedList = (this as PaginatedList<E>);
 
-      return paginatedList.copyWith(
-        list: paginatedList.mergeWith(list),
-      );
+      return paginatedList.copyWith(list: paginatedList.mergeWith(list));
     }
 
     return mergeWith(list);

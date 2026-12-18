@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rx_bloc/rx_bloc.dart';
 import 'package:rx_bloc_list/rx_bloc_list.dart';
 import 'package:rxdart/rxdart.dart';
@@ -31,42 +31,38 @@ class PaginatedListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: RxPaginatedBuilder<UserBlocType, User>.withRefreshIndicator(
-            state: (bloc) => bloc.states.paginatedList,
-            onBottomScrolled: (bloc) => bloc.events.loadPage(),
-            onRefresh: (bloc) async {
-              bloc.events.loadPage(reset: true);
-              return bloc.states.refreshDone;
-            },
-            buildSuccess: (context, list, bloc) => ListView.builder(
-              itemBuilder: (context, index) {
-                final user = list.getItem(index);
+    body: SafeArea(
+      child: RxPaginatedBuilder<UserBlocType, User>.withRefreshIndicator(
+        state: (bloc) => bloc.states.paginatedList,
+        onBottomScrolled: (bloc) => bloc.events.loadPage(),
+        onRefresh: (bloc) async {
+          bloc.events.loadPage(reset: true);
+          return bloc.states.refreshDone;
+        },
+        buildSuccess: (context, list, bloc) => ListView.builder(
+          itemBuilder: (context, index) {
+            final user = list.getItem(index);
 
-                if (user == null) {
-                  return const YourProgressIndicator();
-                }
+            if (user == null) {
+              return const YourProgressIndicator();
+            }
 
-                return YourListTile(user: user);
-              },
-              itemCount: list.itemCount,
-            ),
-            buildLoading: (context, list, bloc) =>
-                const YourProgressIndicator(),
-            buildError: (context, list, bloc) =>
-                YourErrorWidget(error: list.error!),
-          ),
+            return YourListTile(user: user);
+          },
+          itemCount: list.itemCount,
         ),
-      );
+        buildLoading: (context, list, bloc) => const YourProgressIndicator(),
+        buildError: (context, list, bloc) =>
+            YourErrorWidget(error: list.error!),
+      ),
+    ),
+  );
 }
 
 /// App specific list tile
 class YourListTile extends StatelessWidget {
   /// Default constructor
-  const YourListTile({
-    required this.user,
-    super.key,
-  });
+  const YourListTile({required this.user, super.key});
 
   /// The model
   final User user;
@@ -75,9 +71,7 @@ class YourListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        leading: CircleAvatar(
-          child: Text(user.id.toString()),
-        ),
+        leading: CircleAvatar(child: Text(user.id.toString())),
         title: Text(user.name),
       ),
     );
@@ -87,10 +81,7 @@ class YourListTile extends StatelessWidget {
 /// App specific error widget
 class YourErrorWidget extends StatelessWidget {
   /// Default constructor
-  const YourErrorWidget({
-    required this.error,
-    super.key,
-  });
+  const YourErrorWidget({required this.error, super.key});
 
   /// The error presented in the widget
   final Exception error;
@@ -102,17 +93,15 @@ class YourErrorWidget extends StatelessWidget {
 /// App specific progress indicator
 class YourProgressIndicator extends StatelessWidget {
   /// Default constructor
-  const YourProgressIndicator({
-    super.key,
-  });
+  const YourProgressIndicator({super.key});
 
   @override
   Widget build(BuildContext context) => const Center(
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 12),
-          child: CircularProgressIndicator(),
-        ),
-      );
+    child: Padding(
+      padding: EdgeInsets.symmetric(vertical: 12),
+      child: CircularProgressIndicator(),
+    ),
+  );
 }
 
 /// endregion
@@ -162,10 +151,7 @@ class UserBloc extends $UserBloc {
 
   /// Internal paginated list stream
   final _paginatedList = BehaviorSubject<PaginatedList<User>>.seeded(
-    PaginatedList<User>(
-      list: [],
-      pageSize: 50,
-    ),
+    PaginatedList<User>(list: [], pageSize: 50),
   );
 
   @override
@@ -189,24 +175,21 @@ class UserBloc extends $UserBloc {
   }
 }
 
-/// Utility extensions for the Stream<bool> streams used within User Bloc
+/// Utility extensions for the `Stream<bool>` streams used within User Bloc
 extension UserBlocStreamExtensions on Stream<bool> {
   /// Fetches appropriate data from the repository
   Stream<Result<PaginatedList<User>>> fetchData(
     UserRepository repository,
     BehaviorSubject<PaginatedList<User>> paginatedList,
-  ) =>
-      switchMap(
-        (reset) {
-          if (reset) paginatedList.value.reset();
-          return repository
-              .fetchPage(
-                paginatedList.value.pageNumber + 1,
-                paginatedList.value.pageSize,
-              )
-              .asResultStream();
-        },
-      );
+  ) => switchMap((reset) {
+    if (reset) paginatedList.value.reset();
+    return repository
+        .fetchPage(
+          paginatedList.value.pageNumber + 1,
+          paginatedList.value.pageSize,
+        )
+        .asResultStream();
+  });
 }
 
 /// endregion
@@ -215,10 +198,7 @@ extension UserBlocStreamExtensions on Stream<bool> {
 
 class User {
   /// User constructor
-  User({
-    required this.id,
-    this.name = '',
-  });
+  User({required this.id, this.name = ''});
 
   /// The id of the user
   final int id;
@@ -235,23 +215,14 @@ class UserRepository {
     await Future.delayed(const Duration(seconds: 2));
 
     if (page > 10) {
-      return PaginatedList(
-        list: [],
-        pageSize: pageSize,
-      );
+      return PaginatedList(list: [], pageSize: pageSize);
     }
 
     return PaginatedList(
-      list: List.generate(
-        pageSize,
-        (index) {
-          final realIndex = ((page - 1) * pageSize) + index;
-          return User(
-            id: realIndex,
-            name: 'User #$realIndex',
-          );
-        },
-      ),
+      list: List.generate(pageSize, (index) {
+        final realIndex = ((page - 1) * pageSize) + index;
+        return User(id: realIndex, name: 'User #$realIndex');
+      }),
       pageSize: pageSize,
     );
   }

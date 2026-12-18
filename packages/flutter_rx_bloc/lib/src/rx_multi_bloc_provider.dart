@@ -72,8 +72,6 @@ class RxMultiBlocProvider extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => MultiProvider(
-        providers: providers,
-        child: child,
-      );
+  Widget build(BuildContext context) =>
+      MultiProvider(providers: providers, child: child);
 }

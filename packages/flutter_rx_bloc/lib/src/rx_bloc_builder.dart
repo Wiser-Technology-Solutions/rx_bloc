@@ -20,8 +20,8 @@ class RxBlocBuilder<B extends RxBlocTypeBase, T> extends StatelessWidget {
     required this.state,
     required this.builder,
     this.bloc,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   /// The [state] of the bloc that is being listened to for changes
   final Stream<T> Function(B) state;
