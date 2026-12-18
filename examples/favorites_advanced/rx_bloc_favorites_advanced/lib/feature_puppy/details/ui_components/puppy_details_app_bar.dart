@@ -1,7 +1,7 @@
 import 'package:favorites_advanced_base/models.dart';
 import 'package:flow_builder/flow_builder.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../base/flow_builders/puppy_flow.dart';
 import '../../../base/ui_components/icon_with_shadow.dart';

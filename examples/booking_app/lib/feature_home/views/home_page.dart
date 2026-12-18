@@ -3,8 +3,8 @@ import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:favorites_advanced_base/extensions.dart';
 import 'package:favorites_advanced_base/models.dart';
 import 'package:favorites_advanced_base/resources.dart' as keys;
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../base/common_blocs/hotel_manage_bloc.dart';
 import '../../base/extensions/async_snapshot.dart';

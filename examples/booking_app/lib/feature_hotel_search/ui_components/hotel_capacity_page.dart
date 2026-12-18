@@ -1,5 +1,5 @@
 import 'package:favorites_advanced_base/keys.dart' as keys;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
 
 import 'filter_value_chooser.dart';

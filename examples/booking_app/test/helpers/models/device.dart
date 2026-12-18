@@ -1,6 +1,6 @@
 // Source: https://github.com/greendrop/flutter_news_sample/blob/develop/test/support/alchemist/device.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Configuration class used for setting up golden tests
 class Device {

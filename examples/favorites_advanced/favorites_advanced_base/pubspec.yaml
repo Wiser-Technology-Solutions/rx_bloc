@@ -4,8 +4,8 @@ version: 0.0.1
 homepage: https://primeholding.com/
 
 environment:
-  sdk: '>=3.0.5 <4.0.0'
-#  flutter: ">=3.10.0"
+  sdk: '>=3.12.0 <4.0.0'
+  flutter: '>=3.44.0'
 
 dependencies:
   flutter:
@@ -15,8 +15,10 @@ dependencies:
   connectivity_plus: ^6.1.2
   image_picker: ^1.0.1
   collection: ^1.17.1
-  font_awesome_flutter: ^10.5.0
-  intl: ^0.18.1
+  font_awesome_flutter: ^11.0.0
+  intl: ^0.20.2
+  cupertino_ui: ^1.1.8
+  material_ui: ^1.0.0
   smooth_star_rating_null_safety: ^1.0.4+2
   rflutter_alert: ^2.0.7
   equatable: ^2.0.0

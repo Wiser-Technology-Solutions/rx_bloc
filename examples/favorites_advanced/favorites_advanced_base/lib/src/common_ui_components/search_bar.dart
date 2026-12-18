@@ -1,5 +1,5 @@
 import 'package:favorites_advanced_base/src/theme/hotel_app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../resources/keys.dart' as keys;
 

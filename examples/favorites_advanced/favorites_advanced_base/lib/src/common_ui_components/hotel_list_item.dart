@@ -1,7 +1,7 @@
-import 'package:favorites_advanced_base/models.dart';
 import 'package:favorites_advanced_base/keys.dart' as keys;
+import 'package:favorites_advanced_base/models.dart';
 import 'package:favorites_advanced_base/src/theme/hotel_app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'hotel_header.dart';
 import 'hotel_image.dart';

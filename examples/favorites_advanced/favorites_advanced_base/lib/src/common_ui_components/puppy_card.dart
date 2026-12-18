@@ -1,5 +1,5 @@
 import 'package:favorites_advanced_base/src/common_ui_components/puppy_photo_avatar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../models.dart';

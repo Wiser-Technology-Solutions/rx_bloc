@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/rx_form.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RxInputStyles {
   static const textFieldDecorationData = RxInputDecorationData(

@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:favorites_advanced_base/src/utils/enums.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HotelSearchFilters with EquatableMixin {
   HotelSearchFilters({
