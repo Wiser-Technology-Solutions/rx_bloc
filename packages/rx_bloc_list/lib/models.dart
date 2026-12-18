@@ -1,4 +1,4 @@
-library models;
+library;
 
 export 'src/models/identifiable.dart';
 export 'src/models/managed_list.dart';

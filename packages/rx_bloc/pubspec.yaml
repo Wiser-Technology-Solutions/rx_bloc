@@ -1,9 +1,9 @@
 name: rx_bloc
 description: A Flutter package that helps implementing the BLoC (Business Logic Component) Design Pattern using the power of reactive streams.
 version: 6.0.2
-repository: https://github.com/Prime-Holding/rx_bloc/tree/master/packages/rx_bloc
-issue_tracker: https://github.com/Prime-Holding/rx_bloc/issues
-homepage: https://www.primeholding.com
+repository: https://github.com/Wiser-Technology-Solutions/rx_bloc/tree/master/packages/rx_bloc
+issue_tracker: https://github.com/Wiser-Technology-Solutions/rx_bloc/issues
+homepage: https://wisertech.com
 topics: [bloc, state-management, reactive-programming, rxdart]
 
 environment:

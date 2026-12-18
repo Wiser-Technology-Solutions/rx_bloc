@@ -1,4 +1,4 @@
-library flutter_rx_bloc;
+library;
 
 export 'src/rx_bloc_builder.dart';
 export 'src/rx_bloc_listener.dart';

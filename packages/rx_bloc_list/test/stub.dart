@@ -1,4 +1,5 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:ui';
+
 import 'package:rx_bloc/rx_bloc.dart';
 import 'package:rx_bloc_list/models.dart';
 
@@ -42,10 +43,7 @@ class Stub {
     }
 
     yield Result.loading();
-    yield Result.success(PaginatedList(
-      list: page,
-      pageSize: pageSize,
-    ));
+    yield Result.success(PaginatedList(list: page, pageSize: pageSize));
   }
 }
 

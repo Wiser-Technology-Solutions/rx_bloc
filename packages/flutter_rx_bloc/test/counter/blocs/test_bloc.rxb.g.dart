@@ -28,14 +28,8 @@ abstract class $TestBloc extends RxBlocBase
       _mapToIsLoadingWithTagState();
 
   @override
-  void setLoading(
-    bool isLoading, {
-    String tag = '',
-  }) =>
-      _$setLoadingEvent.add((
-        isLoading: isLoading,
-        tag: tag,
-      ));
+  void setLoading(bool isLoading, {String tag = ''}) =>
+      _$setLoadingEvent.add((isLoading: isLoading, tag: tag));
 
   @override
   Stream<LoadingWithTag> get isLoadingWithTag => _isLoadingWithTagState;

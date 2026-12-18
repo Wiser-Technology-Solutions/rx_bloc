@@ -1,9 +1,9 @@
 name: rx_bloc_generator
 description: Code generator for rx_bloc that makes your BloC zero-boilerplate.
 version: 9.0.0
-repository: https://github.com/Prime-Holding/rx_bloc/tree/master/packages/rx_bloc_generator
-issue_tracker: https://github.com/Prime-Holding/rx_bloc/issues
-homepage: https://www.primeholding.com/
+repository: https://github.com/Wiser-Technology-Solutions/rx_bloc/tree/master/packages/rx_bloc_generator
+issue_tracker: https://github.com/Wiser-Technology-Solutions/rx_bloc/issues
+homepage: https://wisertech.com
 topics: [codegen, build-runner]
 
 environment:

@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:rx_bloc/rx_bloc.dart';
 
@@ -41,9 +41,7 @@ void main() {
 
       expect(
         tester
-            .widget<Text>(
-              find.byKey(const Key(CounterResultWidget.countKey)),
-            )
+            .widget<Text>(find.byKey(const Key(CounterResultWidget.countKey)))
             .data,
         '1',
       );
@@ -54,9 +52,7 @@ void main() {
 
       expect(
         tester
-            .widget<Text>(
-              find.byKey(const Key(CounterResultWidget.errorKey)),
-            )
+            .widget<Text>(find.byKey(const Key(CounterResultWidget.errorKey)))
             .data,
         'Exception: error',
       );

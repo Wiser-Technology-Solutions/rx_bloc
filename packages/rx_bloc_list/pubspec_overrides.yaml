@@ -3,5 +3,3 @@ dependency_overrides:
     path: ../flutter_rx_bloc
   rx_bloc:
     path: ../rx_bloc
-  rx_bloc_generator:
-    path: ../rx_bloc_generator

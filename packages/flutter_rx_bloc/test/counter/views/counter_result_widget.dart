@@ -4,10 +4,7 @@ import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
 import '../blocs/counter_bloc.dart';
 
 class CounterResultWidget extends StatelessWidget {
-  const CounterResultWidget({
-    Key? key,
-    this.bloc,
-  }) : super(key: key);
+  const CounterResultWidget({super.key, this.bloc});
 
   final CounterBlocType? bloc;
 
@@ -17,18 +14,12 @@ class CounterResultWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => RxResultBuilder<CounterBlocType, int>(
-        state: (bloc) => bloc.states.count,
-        bloc: bloc,
-        buildSuccess: (ctx, count, bloc) => Text(
-          count.toString(),
-          key: const Key(countKey),
-        ),
-        buildError: (ctx, error, bloc) => Text(
-          error.toString(),
-          key: const Key(errorKey),
-        ),
-        buildLoading: (ctx, bloc) => Container(
-          key: const Key(loadingKey),
-        ),
-      );
+    state: (bloc) => bloc.states.count,
+    bloc: bloc,
+    buildSuccess: (ctx, count, bloc) =>
+        Text(count.toString(), key: const Key(countKey)),
+    buildError: (ctx, error, bloc) =>
+        Text(error.toString(), key: const Key(errorKey)),
+    buildLoading: (ctx, bloc) => Container(key: const Key(loadingKey)),
+  );
 }
