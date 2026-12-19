@@ -77,10 +77,10 @@ extension _IsSavingAvailable on PuppyManageBloc {
         breed,
         (imagePath, name, characteristics, gender, breed) =>
             imagePath != _puppy!.asset ||
-            name != _puppy!.name ||
-            characteristics != _puppy!.displayCharacteristics ||
-            gender != _puppy!.gender ||
-            breed != _puppy!.breedType,
+            name != _puppy.name ||
+            characteristics != _puppy.displayCharacteristics ||
+            gender != _puppy.gender ||
+            breed != _puppy.breedType,
       );
 }
 

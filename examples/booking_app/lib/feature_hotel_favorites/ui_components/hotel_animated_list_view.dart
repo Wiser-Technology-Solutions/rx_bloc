@@ -1,8 +1,8 @@
 import 'package:animated_stream_list/animated_stream_list.dart';
 import 'package:favorites_advanced_base/models.dart';
 import 'package:favorites_advanced_base/ui_components.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../base/common_blocs/hotel_manage_bloc.dart';
 

@@ -13,6 +13,9 @@ linter:
     close_sinks: true
     cancel_subscriptions: true
     avoid_void_async: true
+    # Dart 3.12 suggests private named parameters (`required this._x`) for these
+    # constructors, which changes how the fields are exposed. Keep the explicit form.
+    prefer_initializing_formals: false
 
 analyzer:
   exclude:

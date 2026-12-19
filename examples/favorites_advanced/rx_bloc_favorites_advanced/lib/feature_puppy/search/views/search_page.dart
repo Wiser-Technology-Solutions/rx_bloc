@@ -1,8 +1,8 @@
 import 'package:favorites_advanced_base/models.dart';
 import 'package:favorites_advanced_base/resources.dart';
 import 'package:favorites_advanced_base/ui_components.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rx_bloc_list/rx_bloc_list.dart';
 
 import '../../../base/flow_builders/puppy_flow.dart';

@@ -3,7 +3,7 @@ import 'package:booking_app/feature_hotel_search/models/date_range_filter_data.d
 import 'package:booking_app/lib_router/router.dart';
 import 'package:favorites_advanced_base/models.dart';
 import 'package:favorites_advanced_base/repositories.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rx_bloc_list/models.dart';
 
 class Stub {

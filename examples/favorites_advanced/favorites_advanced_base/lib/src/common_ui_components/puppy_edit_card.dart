@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:favorites_advanced_base/resources.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PuppyEditCard extends StatelessWidget {
   const PuppyEditCard({

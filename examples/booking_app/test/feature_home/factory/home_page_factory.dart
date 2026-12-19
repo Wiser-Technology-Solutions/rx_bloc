@@ -5,8 +5,8 @@ import 'package:booking_app/feature_home/views/home_page.dart';
 import 'package:booking_app/feature_hotel_favorites/blocs/hotel_favorites_bloc.dart';
 import 'package:booking_app/feature_hotel_search/blocs/hotel_search_bloc.dart';
 import 'package:favorites_advanced_base/models.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../mock/hotel_extra_details_mock.dart';

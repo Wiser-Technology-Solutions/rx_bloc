@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_star_rating_null_safety/smooth_star_rating_null_safety.dart';
 
 import '../../core.dart';
@@ -59,7 +59,7 @@ class HotelHeader extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           if (hotel.displayDist != null)
-                            Icon(
+                            FaIcon(
                               FontAwesomeIcons.locationDot,
                               size: 12,
                               color:

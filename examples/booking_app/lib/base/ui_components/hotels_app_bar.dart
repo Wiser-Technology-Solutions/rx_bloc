@@ -1,6 +1,7 @@
 import 'package:favorites_advanced_base/models.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../feature_home/blocs/navigation_bar_bloc.dart';
 
 class HotelsAppBar extends StatelessWidget implements PreferredSizeWidget {

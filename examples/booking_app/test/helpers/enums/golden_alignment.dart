@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Enum to specify the alignment of the scenario within the resulting layout
 enum GoldenAlignment {

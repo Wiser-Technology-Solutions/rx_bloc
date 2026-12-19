@@ -6,8 +6,8 @@
 // https://opensource.org/licenses/MIT.
 
 import 'package:favorites_advanced_base/core.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../feature_home/di/home_page_with_dependencies.dart';
 import '../feature_hotel_details/di/hotel_details_with_dependencies.dart';

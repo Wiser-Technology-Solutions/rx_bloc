@@ -1,7 +1,7 @@
 import 'package:favorites_advanced_base/core.dart';
 import 'package:favorites_advanced_base/keys.dart' as keys;
-import 'package:flutter/material.dart';
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../feature_hotel_search/blocs/hotel_search_bloc.dart';
 

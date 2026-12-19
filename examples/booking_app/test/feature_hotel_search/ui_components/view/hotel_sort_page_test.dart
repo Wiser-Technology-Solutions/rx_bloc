@@ -1,7 +1,7 @@
 import 'package:booking_app/feature_hotel_search/ui_components/hotel_sort_page.dart';
 import 'package:favorites_advanced_base/core.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rflutter_alert/rflutter_alert.dart';
 
 import '../../../helpers/golden_helper.dart';

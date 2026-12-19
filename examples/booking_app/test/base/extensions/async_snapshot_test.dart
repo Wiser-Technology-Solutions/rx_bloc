@@ -1,6 +1,6 @@
 import 'package:booking_app/base/extensions/async_snapshot.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('build method returns builder widget when hasData is true',

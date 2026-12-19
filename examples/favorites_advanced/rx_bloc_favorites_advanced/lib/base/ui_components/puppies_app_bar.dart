@@ -1,8 +1,12 @@
 import 'package:appbar_textfield/appbar_textfield.dart';
 import 'package:favorites_advanced_base/extensions.dart';
 import 'package:favorites_advanced_base/models.dart';
-import 'package:flutter/material.dart';
+// `AppBarTextField` still expects the in-framework `InputDecoration`, so it
+// is the only symbol taken from `package:flutter/material.dart` here.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as flutter_material show InputDecoration;
 import 'package:flutter_rx_bloc/flutter_rx_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../feature_home/blocs/navigation_bar_bloc.dart';
 import '../../feature_puppy/search/blocs/puppy_list_bloc.dart';
@@ -37,7 +41,7 @@ class PuppiesAppBar extends StatelessWidget implements PreferredSizeWidget {
         title: Text(item.type.asTitle()),
         style: const TextStyle(color: Colors.white),
         autofocus: false,
-        decoration: const InputDecoration(
+        decoration: const flutter_material.InputDecoration(
           hintText: 'Search ...',
           hintStyle: TextStyle(color: Colors.white),
           fillColor: Colors.white,

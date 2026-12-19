@@ -50,5 +50,5 @@ class HotelDetailsBloc extends $HotelDetailsBloc {
       ]).shareReplay(maxSize: 1);
 
   Future<Hotel> _getHotelIfNeeded() async =>
-      _hotel != null ? _hotel! : await _hotelsService.hotelById(_hotelId);
+      _hotel ?? await _hotelsService.hotelById(_hotelId);
 }
